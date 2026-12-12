@@ -10,7 +10,10 @@ root=$(cd "$here/../.." && pwd)
 unset WAYLAND_DISPLAY
 export GDK_BACKEND=x11
 if [ "${1:-}" != "--inner" ]; then
-  exec env SCENARIO="${SCENARIO:-}" APP_CMD="${APP_CMD:-}" APP_ARGS="${APP_ARGS:-}" ORCA_LOG="${ORCA_LOG:-}" APP_LANGUAGE="${APP_LANGUAGE:-}" dbus-run-session -- xvfb-run -a -s "-screen 0 1280x900x24" "$0" --inner
+  # The bus configuration shipped with dbus itself: /etc/dbus-1 exists on
+  # NixOS but not on every system (GitHub runners).
+  dbus_conf=$(dirname "$(readlink -f "$(command -v dbus-daemon)")")/../share/dbus-1/session.conf
+  exec env SCENARIO="${SCENARIO:-}" APP_CMD="${APP_CMD:-}" APP_ARGS="${APP_ARGS:-}" ORCA_LOG="${ORCA_LOG:-}" APP_LANGUAGE="${APP_LANGUAGE:-}" dbus-run-session --config-file="$dbus_conf" -- xvfb-run -a -s "-screen 0 1280x900x24" "$0" --inner
 fi
 libexec=${AT_SPI_LIBEXEC:-$(dirname "$(readlink -f "$(command -v at-spi-bus-launcher 2>/dev/null || echo /nonexistent)")")}
 if [ ! -x "$libexec/at-spi-bus-launcher" ]; then
