@@ -9,7 +9,8 @@
 
 python3Packages.buildPythonApplication {
   pname = "nix-repl-browser";
-  version = "0.2.0";
+  # The version is written only in pyproject.toml.
+  version = (lib.importTOML ./pyproject.toml).project.version;
   pyproject = true;
 
   src = lib.fileset.toSource {
@@ -48,10 +49,12 @@ python3Packages.buildPythonApplication {
     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
   '';
 
-  # Menu entry, manual pages (English, and French picked by man under a
-  # French locale), and the documentation.
+  # Menu entry, icon, AppStream metadata, manual pages (English, and French
+  # picked by man under a French locale), and the documentation.
   postInstall = ''
     install -Dm644 data/io.github.pcressant.NixReplBrowser.desktop -t $out/share/applications
+    install -Dm644 data/icons/io.github.pcressant.NixReplBrowser.svg -t $out/share/icons/hicolor/scalable/apps
+    install -Dm644 data/io.github.pcressant.NixReplBrowser.metainfo.xml -t $out/share/metainfo
     install -Dm644 man/nix-repl-browser.1 -t $out/share/man/man1
     install -Dm644 man/fr/nix-repl-browser.1 -t $out/share/man/fr/man1
     install -Dm644 README.md README.fr.md CHANGELOG.md -t $out/share/doc/nix-repl-browser
@@ -68,8 +71,8 @@ python3Packages.buildPythonApplication {
 
   meta = {
     description = "Accessible GTK browser (Orca, keyboard) for nix repl";
-    homepage = "https://github.com/pcressant/nix-repl-gtk-browser";
-    changelog = "https://github.com/pcressant/nix-repl-gtk-browser/blob/main/CHANGELOG.md";
+    homepage = "https://github.com/pcressant/nix-repl-browser";
+    changelog = "https://github.com/pcressant/nix-repl-browser/blob/main/CHANGELOG.md";
     license = lib.licenses.mit;
     platforms = lib.platforms.linux;
     mainProgram = "nix-repl-browser";

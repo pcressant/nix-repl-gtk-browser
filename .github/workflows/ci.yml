@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      # Builds the package; its unit tests run inside the build.
+      - name: Build
+        run: nix build -L --no-update-lock-file
+      - name: Flake check
+        run: nix flake check -L --no-update-lock-file
+      # The tests that need a real nix repl are skipped inside the build.
+      - name: Unit tests against a real nix repl
+        run: nix develop --no-update-lock-file -c python3 -m unittest discover -s tests -v
+      - name: Translations, AppStream and desktop file
+        run: |
+          nix develop --no-update-lock-file -c msgfmt --check -o /dev/null po/fr.po
+          nix shell nixpkgs#appstream -c appstreamcli validate --no-net data/*.metainfo.xml
+          nix shell nixpkgs#desktop-file-utils -c desktop-file-validate data/*.desktop
+          nix shell nixpkgs#mandoc -c mandoc -T lint -W warning man/nix-repl-browser.1 man/fr/nix-repl-browser.1
+
+  interface:
+    name: Interface (headless, checked through AT-SPI)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - name: Keyboard scenario
+        run: nix develop --no-update-lock-file -c tests/gui/run.sh

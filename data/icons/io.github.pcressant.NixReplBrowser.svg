@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Nix REPL Browser</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#62a0ea"/>
+      <stop offset="1" stop-color="#1c71d8"/>
+    </linearGradient>
+  </defs>
+  <!-- background -->
+  <rect x="8" y="12" width="112" height="108" rx="20" fill="#1a5fb4"/>
+  <rect x="8" y="8" width="112" height="108" rx="20" fill="url(#bg)"/>
+  <!-- tree: one parent, three children -->
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 34 V78"/>
+    <path d="M32 50 H48"/>
+    <path d="M32 64 H48"/>
+    <path d="M32 78 H48"/>
+  </g>
+  <g fill="#ffffff">
+    <rect x="22" y="22" width="40" height="14" rx="5"/>
+    <rect x="52" y="44" width="48" height="12" rx="5" opacity="0.9"/>
+    <rect x="52" y="58" width="36" height="12" rx="5" opacity="0.9"/>
+    <rect x="52" y="72" width="42" height="12" rx="5" opacity="0.9"/>
+  </g>
+  <!-- REPL prompt -->
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 92 L36 100 L26 108"/>
+    <path d="M44 108 H62"/>
+  </g>
+</svg>

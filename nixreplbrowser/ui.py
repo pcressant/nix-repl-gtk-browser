@@ -33,6 +33,7 @@ from .windowstate import WindowState  # noqa: E402
 from .worker import HIGH, LOW, NORMAL, Worker  # noqa: E402
 
 INFO_BATCH = 100
+APP_ID = "io.github.pcressant.NixReplBrowser"
 
 
 # ---------------------------------------------------------------- data
@@ -718,6 +719,15 @@ class BrowserWindow(Gtk.ApplicationWindow):
         self.listview.grab_focus()
         self.listview.scroll_to(pos, Gtk.ListScrollFlags.FOCUS | Gtk.ListScrollFlags.SELECT, None)
 
+        # After a jump, rows above are still being laid out when GTK scrolls,
+        # and the target can end up just below the visible part: scroll again.
+        def again():
+            if self.selection.get_selected() == pos:
+                self.listview.scroll_to(pos, Gtk.ListScrollFlags.NONE, None)
+            return GLib.SOURCE_REMOVE
+
+        GLib.timeout_add(150, again)
+
     def _focus_selected_row(self) -> bool:
         row = self.selected_row()
         if row is None:
@@ -1329,7 +1339,7 @@ class SearchWindow:
 
 
 # TRANSLATORS: address of the documentation in your language.
-DOC_URL = N_("https://github.com/pcressant/nix-repl-gtk-browser#readme")
+DOC_URL = N_("https://github.com/pcressant/nix-repl-browser#readme")
 
 HELP_TEXT = N_("""Nix REPL Browser — keyboard shortcuts
 
@@ -1372,8 +1382,9 @@ Full documentation: the button below, or "man nix-repl-browser" in a terminal.
 
 class BrowserApp(Gtk.Application):
     def __init__(self, worker: Worker, favorites: Favorites, subtitle: str) -> None:
-        super().__init__(application_id="io.github.pcressant.NixReplBrowser",
-                         flags=Gio.ApplicationFlags.NON_UNIQUE)
+        super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.NON_UNIQUE)
+        # Window icon: the one installed under the application id.
+        Gtk.Window.set_default_icon_name(APP_ID)
         self.worker = worker
         self.favorites = favorites
         self.subtitle = subtitle

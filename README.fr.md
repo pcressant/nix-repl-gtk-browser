@@ -2,6 +2,8 @@
 
 *[English version](README.md)*
 
+[![CI](https://github.com/pcressant/nix-repl-browser/actions/workflows/ci.yml/badge.svg)](https://github.com/pcressant/nix-repl-browser/actions/workflows/ci.yml)
+
 Un navigateur graphique pour `nix repl`, pensé d'abord pour les
 utilisateurs de lecteur d'écran (Orca) et du clavier, et tout aussi
 utilisable à la souris.
@@ -9,6 +11,11 @@ utilisable à la souris.
 Il affiche tout ce qui est dans le scope du REPL sous forme d'arbre, qu'on
 déplie niveau par niveau, les détails de la valeur sélectionnée à côté, et
 le vrai `nix repl` en dessous, où l'on tape ses propres commandes.
+
+![L'arbre du scope avec pkgs.python3Packages.requests sélectionné, ses
+détails à droite (version 2.34.2, « HTTP library for Python », site,
+recette), et la console du REPL en dessous avec la commande pkgs = import
+<nixpkgs> {}](docs/screenshot-fr.png)
 
 ## Sommaire
 
@@ -51,8 +58,8 @@ le vrai `nix repl` en dessous, où l'on tape ses propres commandes.
 ### Avec les flakes
 
 ```sh
-nix run github:pcressant/nix-repl-gtk-browser            # pour essayer
-nix profile install github:pcressant/nix-repl-gtk-browser
+nix run github:pcressant/nix-repl-browser            # pour essayer
+nix profile install github:pcressant/nix-repl-browser
 ```
 
 ### Sans les flakes
@@ -87,6 +94,7 @@ Tout argument que le navigateur ne connaît pas est passé à `nix repl`.
 - `--favorites FICHIER` : fichier des favoris,
   `~/.config/nix-repl-browser/favorites.json` par défaut.
 - `--nix PROGRAMME` : la commande `nix` à lancer.
+- `--version` : affiche la version.
 
 ### La fenêtre
 
@@ -240,6 +248,11 @@ Le shell fournit Python avec PyGObject, GTK, gettext et tout le banc de
 test, et compile les traductions.
 
 ### Tests
+
+Chaque push et chaque pull request lancent, sur GitHub Actions
+(`.github/workflows/ci.yml`), la construction, les tests unitaires, la
+validation des traductions, de la fiche AppStream, de l'entrée du menu et
+des pages de manuel, et le scénario d'interface.
 
 ```sh
 python3 -m unittest discover -s tests       # tests unitaires, et un vrai nix repl

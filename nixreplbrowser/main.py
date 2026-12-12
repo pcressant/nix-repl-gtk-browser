@@ -6,6 +6,7 @@ import argparse
 import shutil
 import sys
 
+from . import __version__
 from .i18n import _
 
 
@@ -23,6 +24,7 @@ def parse_args(argv=None):
     p.add_argument("--favorites", metavar=_("FILE"), default=None,
                    help=_("favorites file (default: ~/.config/nix-repl-browser/favorites.json)"))
     p.add_argument("--nix", metavar=_("PROGRAM"), default="nix", help=_("nix command to use"))
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     args, repl_args = p.parse_known_args(argv)
     if repl_args[:1] == ["--"]:
         repl_args = repl_args[1:]

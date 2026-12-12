@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.pcressant.NixReplBrowser</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <name>Nix REPL Browser</name>
+  <name xml:lang="fr">Navigateur REPL Nix</name>
+  <summary>Explore nix repl with a screen reader, the keyboard or the mouse</summary>
+  <summary xml:lang="fr">Explorer nix repl au lecteur d’écran, au clavier ou à la souris</summary>
+
+  <developer id="io.github.pcressant">
+    <name>pcressant</name>
+  </developer>
+
+  <description>
+    <p>
+      A graphical browser for nix repl, designed first for screen reader (Orca)
+      and keyboard users, and just as usable with a mouse.
+    </p>
+    <p xml:lang="fr">
+      Un navigateur graphique pour nix repl, pensé d’abord pour les utilisateurs
+      de lecteur d’écran (Orca) et du clavier, et tout aussi utilisable à la souris.
+    </p>
+    <ul>
+      <li>A tree of everything in the REPL scope, expanded on demand</li>
+      <li xml:lang="fr">Un arbre de tout le scope du REPL, déplié à la demande</li>
+      <li>Details of packages and functions: version, description, source, documentation</li>
+      <li xml:lang="fr">Détails des paquets et des fonctions : version, description, source, documentation</li>
+      <li>The real nix repl as a console, sharing the same session</li>
+      <li xml:lang="fr">Le vrai nix repl comme console, dans la même session</li>
+      <li>Jump to a path, history, name search and favorites</li>
+      <li xml:lang="fr">Saut vers un chemin, historique, recherche de noms et favoris</li>
+      <li>Lazy and safe evaluation: slow or failing values are isolated and can be cancelled</li>
+      <li xml:lang="fr">Évaluation paresseuse et sûre : les valeurs lentes ou en erreur sont isolées et annulables</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.pcressant.NixReplBrowser.desktop</launchable>
+  <provides>
+    <binary>nix-repl-browser</binary>
+  </provides>
+
+  <url type="homepage">https://github.com/pcressant/nix-repl-browser</url>
+  <url type="bugtracker">https://github.com/pcressant/nix-repl-browser/issues</url>
+  <url type="help">https://github.com/pcressant/nix-repl-browser#readme</url>
+  <url type="vcs-browser">https://github.com/pcressant/nix-repl-browser</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>The scope tree, the details of a package and the REPL console</caption>
+      <caption xml:lang="fr">L’arbre du scope, les détails d’un paquet et la console du REPL</caption>
+      <image>https://raw.githubusercontent.com/pcressant/nix-repl-browser/main/docs/screenshot-en.png</image>
+      <image xml:lang="fr">https://raw.githubusercontent.com/pcressant/nix-repl-browser/main/docs/screenshot-fr.png</image>
+    </screenshot>
+  </screenshots>
+
+  <categories>
+    <category>Development</category>
+  </categories>
+  <keywords>
+    <keyword>nix</keyword>
+    <keyword>nixpkgs</keyword>
+    <keyword>repl</keyword>
+    <keyword>accessibility</keyword>
+    <keyword xml:lang="fr">accessibilité</keyword>
+  </keywords>
+
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="0.3.0" date="2026-12-12">
+      <description>
+        <ul>
+          <li>Everything announced to the screen reader is also shown in the status bar</li>
+          <li>Window size and separator positions are kept between sessions</li>
+          <li>Manual page in English and French, and a link to the full documentation from the help</li>
+          <li>Own icon, AppStream metadata, and cleaner layout of the tree columns</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.0" date="2026-12-12">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

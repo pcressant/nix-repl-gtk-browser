@@ -2,12 +2,18 @@
 
 *[Version française](README.fr.md)*
 
+[![CI](https://github.com/pcressant/nix-repl-browser/actions/workflows/ci.yml/badge.svg)](https://github.com/pcressant/nix-repl-browser/actions/workflows/ci.yml)
+
 A graphical browser for `nix repl`, designed first for screen reader (Orca)
 and keyboard users, and just as usable with a mouse.
 
 It shows everything in the REPL scope as a tree you expand level by level,
 the details of the selected value beside it, and the real `nix repl` below,
 where you type your own commands.
+
+![The scope tree with pkgs.python3Packages.requests selected, its details
+on the right (version 2.34.2, "HTTP library for Python", homepage, recipe),
+and the REPL console below with the command pkgs = import <nixpkgs> {}](docs/screenshot-en.png)
 
 ## Contents
 
@@ -49,8 +55,8 @@ where you type your own commands.
 ### With flakes
 
 ```sh
-nix run github:pcressant/nix-repl-gtk-browser            # try it
-nix profile install github:pcressant/nix-repl-gtk-browser
+nix run github:pcressant/nix-repl-browser            # try it
+nix profile install github:pcressant/nix-repl-browser
 ```
 
 ### Without flakes
@@ -85,6 +91,7 @@ Any argument the browser does not know is passed to `nix repl`.
 - `--favorites FILE`: favorites file, `~/.config/nix-repl-browser/favorites.json`
   by default.
 - `--nix PROGRAM`: the `nix` command to run.
+- `--version`: show the version.
 
 ### The window
 
@@ -234,6 +241,11 @@ The shell provides Python with PyGObject, GTK, gettext and the whole test
 bench, and compiles the translations.
 
 ### Tests
+
+Every push and pull request runs the build, the unit tests, the
+validation of the translations, AppStream file, desktop file and manual
+pages, and the interface scenario, on GitHub Actions
+(`.github/workflows/ci.yml`).
 
 ```sh
 python3 -m unittest discover -s tests       # unit tests, and a real nix repl
