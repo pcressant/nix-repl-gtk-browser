@@ -16,6 +16,7 @@ python3Packages.buildPythonApplication {
     root = ./.;
     fileset = lib.fileset.intersection (lib.fileset.unions [
       ./pyproject.toml
+      ./LICENSE
       ./README.md
       ./nixreplbrowser
       ./data
@@ -46,7 +47,7 @@ python3Packages.buildPythonApplication {
 
   # Applications menu entry.
   postInstall = ''
-    install -Dm644 data/io.github.nixreplbrowser.desktop -t $out/share/applications
+    install -Dm644 data/io.github.pcressant.NixReplBrowser.desktop -t $out/share/applications
   '';
 
   # Pure tests during the build; those that need `nix repl` are skipped in
@@ -60,6 +61,8 @@ python3Packages.buildPythonApplication {
 
   meta = {
     description = "Accessible GTK browser (Orca, keyboard) for nix repl";
+    homepage = "https://github.com/pcressant/nix-repl-gtk-browser";
+    changelog = "https://github.com/pcressant/nix-repl-gtk-browser/blob/main/CHANGELOG.md";
     license = lib.licenses.mit;
     platforms = lib.platforms.linux;
     mainProgram = "nix-repl-browser";

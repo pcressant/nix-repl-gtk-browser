@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,14 +8,19 @@ version = "0.2.0"
 description = "Accessible GTK browser (Orca, keyboard) for nix repl"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = ["PyGObject"]
+
+[project.urls]
+Homepage = "https://github.com/pcressant/nix-repl-gtk-browser"
+Changelog = "https://github.com/pcressant/nix-repl-gtk-browser/blob/main/CHANGELOG.md"
 
 [project.scripts]
 nix-repl-browser = "nixreplbrowser.main:main"
 
-[tool.setuptools]
-packages = ["nixreplbrowser"]
+[tool.setuptools.packages.find]
+include = ["nixreplbrowser*"]
 
 [tool.setuptools.package-data]
 nixreplbrowser = ["prelude.nix", "locale/*/LC_MESSAGES/*.mo"]

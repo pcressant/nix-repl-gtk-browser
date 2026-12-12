@@ -12,4 +12,4 @@ Terminal=false
 Categories=Development;
 Keywords=nix;repl;nixpkgs;flake;
 StartupNotify=true
-StartupWMClass=io.github.nixreplbrowser
+StartupWMClass=io.github.pcressant.NixReplBrowser

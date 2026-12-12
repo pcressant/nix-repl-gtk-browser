@@ -31,9 +31,7 @@ let
 
   isDrv = x: safe ((x.type or null) == "derivation") == true;
 
-  cut =
-    n: s:
-    if builtins.stringLength s <= n then s else builtins.substring 0 n s;
+  cut = n: s: if builtins.stringLength s <= n then s else builtins.substring 0 n s;
 
   # Short description of a value: its type and a cheap preview.
   info =
@@ -157,7 +155,8 @@ in
         else if i.t == "set" then
           let
             names = builtins.attrNames x;
-            kept = if builtins.length names <= w then names else builtins.genList (k: builtins.elemAt names k) w;
+            kept =
+              if builtins.length names <= w then names else builtins.genList (k: builtins.elemAt names k) w;
           in
           i
           // {

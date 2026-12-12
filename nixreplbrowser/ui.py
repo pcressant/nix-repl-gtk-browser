@@ -1319,7 +1319,7 @@ Ctrl+Q: quit
 
 class BrowserApp(Gtk.Application):
     def __init__(self, worker: Worker, favorites: Favorites, subtitle: str) -> None:
-        super().__init__(application_id="io.github.nixreplbrowser",
+        super().__init__(application_id="io.github.pcressant.NixReplBrowser",
                          flags=Gio.ApplicationFlags.NON_UNIQUE)
         self.worker = worker
         self.favorites = favorites
