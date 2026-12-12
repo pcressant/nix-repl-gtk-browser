@@ -33,6 +33,8 @@
             # tests/gui/run.sh
             pkgs.at-spi2-core
             pkgs.xvfb-run
+            pkgs.xauth # used by xvfb-run
+            pkgs.util-linux # unshare, for the isolated Orca
             pkgs.xdotool
             pkgs.dbus
             pkgs.openbox
