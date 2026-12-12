@@ -183,6 +183,13 @@ expect_focus("F6 → details", "Details")
 key("F6", wait=0.5)
 expect_focus("F6 → command", "Command")
 
+# --- help: the full documentation button is reachable with Tab
+key("F1", wait=1.0)
+expect_focus("help opens on the shortcuts", "Shortcuts")
+key("Tab", wait=0.5)
+expect_focus("Tab: full documentation button", "Full documentation")
+key("Escape", wait=1.0)
+
 # --- laziness summary
 lines = log_lines()
 print(f"\n{len(lines)} commands sent to the REPL")

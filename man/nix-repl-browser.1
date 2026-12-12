@@ -1,0 +1,159 @@
+.TH NIX-REPL-BROWSER 1 2026-12-12 "nix-repl-browser 0.2.0" "User Commands"
+.\" No hyphenation, ragged right: easier to read with a screen reader.
+.nh
+.nr HY 0
+.ds AD l
+.ad l
+.SH NAME
+nix-repl-browser \- accessible graphical browser for nix repl
+.SH SYNOPSIS
+.B nix-repl-browser
+.RI [ options ]
+.RI [ "nix repl arguments" ]
+.SH DESCRIPTION
+.B nix-repl-browser
+shows everything in the scope of a
+.B nix repl
+session as a tree you expand level by level, the details of the selected
+value beside it, and the real
+.B nix repl
+below, where you type your own commands.
+It is designed first for screen reader (Orca) and keyboard users, and is
+just as usable with a mouse.
+.PP
+Any argument the browser does not know is passed to
+.BR "nix repl" ,
+for example
+.BR "\-\-file \(aq<nixpkgs>\(aq" ,
+a flake reference such as
+.BR nixpkgs ,
+or
+.BR ".#nixosConfigurations.my\-machine" .
+.SH OPTIONS
+.TP
+.BI \-\-timeout " seconds"
+Maximum time for one evaluation of the tree, 10 by default.
+Commands typed in the console have no limit; Escape cancels them.
+.TP
+.BI \-\-favorites " file"
+Favorites file, by default
+.IR ~/.config/nix\-repl\-browser/favorites.json .
+.TP
+.BI \-\-nix " program"
+The
+.B nix
+command to run, by default
+.BR nix .
+.TP
+.BR \-h ", " \-\-help
+Show a short help and exit.
+.SH WINDOW
+The window has four zones: the scope tree on the left, the details of the
+selected node on the right, the command line of
+.B nix repl
+at the bottom, and the REPL output above it.
+A status bar at the very bottom shows the current path and the result of
+the last action; everything announced to the screen reader is also written
+there.
+.SH KEYS
+.SS Zones
+.TP
+.BR F6 ", " Shift+F6
+Next, previous zone.
+.TP
+.BR Ctrl+1 " to " Ctrl+4
+Tree, details, command, REPL output.
+.SS Tree
+.TP
+.BR Up ", " Down
+Previous, next node.
+.TP
+.B Right
+Expand; if already expanded, go to the first child.
+.TP
+.B Left
+Collapse; if already collapsed, go to the parent.
+.TP
+.BR + ", " \-
+Expand, collapse.
+.TP
+.B Enter
+Expand or collapse; on a leaf, go to the details.
+.TP
+.I letters
+Go to the next sibling whose name starts that way.
+.TP
+.B F5
+Read the node again from the REPL.
+.SS Navigation
+.TP
+.B Ctrl+L
+Go to a path, for example
+.B pkgs.python3Packages.requests
+or
+.BR a."b.c"[0] .
+.TP
+.BR Alt+Left ", " Alt+Right
+Back, forward in the jump history.
+.TP
+.B Ctrl+F
+Search for a name, with a bounded depth.
+.TP
+.B Ctrl+D
+Add the node to favorites.
+.TP
+.B Ctrl+B
+List of favorites: Enter goes there, Delete removes.
+.SS Values and command
+.TP
+.B Ctrl+P
+Show the value in the output, down to the chosen depth.
+.TP
+.B Ctrl+I
+Insert the node's path into the command.
+.TP
+.B Ctrl+Shift+C
+Copy the node's path.
+.TP
+.BR Up ", " Down
+In the command line: previous commands.
+.TP
+.B Escape
+Cancel the running evaluation; the session is restored.
+.TP
+.B F1
+Keyboard help.
+.TP
+.B Ctrl+Q
+Quit.
+.SH FILES
+.TP
+.I ~/.config/nix\-repl\-browser/favorites.json
+Favorites.
+.TP
+.I ~/.config/nix\-repl\-browser/window.json
+Window size and separator positions.
+.SH ENVIRONMENT
+.TP
+.B XDG_CONFIG_HOME
+Replaces
+.I ~/.config
+when set.
+.TP
+.BR LANGUAGE ", " LC_ALL ", " LC_MESSAGES ", " LANG
+Language of the interface, as for any gettext program.
+English and French are available; for example
+.B LANGUAGE=en nix\-repl\-browser
+forces English.
+.SH LIMITATIONS
+The browser does not attach to a
+.B nix repl
+already open in a terminal: its console is the REPL.
+It runs one evaluation at a time.
+.BR :e ", " :sh ", " :u ", " :i " and " :q
+are refused, as they would open an invisible editor or shell.
+.SH SEE ALSO
+.BR nix3\-repl (1)
+.PP
+Full documentation:
+https:/\:/\:github.com/\:pcressant/\:nix\-repl\-gtk\-browser#readme

@@ -1,0 +1,159 @@
+.TH NIX-REPL-BROWSER 1 2026-12-12 "nix-repl-browser 0.2.0" "Commandes de l'utilisateur"
+.\" No hyphenation, ragged right: easier to read with a screen reader.
+.nh
+.nr HY 0
+.ds AD l
+.ad l
+.SH NOM
+nix-repl-browser \- navigateur graphique accessible pour nix repl
+.SH SYNOPSIS
+.B nix-repl-browser
+.RI [ options ]
+.RI [ "arguments de nix repl" ]
+.SH DESCRIPTION
+.B nix-repl-browser
+affiche tout ce qui est dans le scope d'une session
+.B nix repl
+sous forme d'arbre, qu'on déplie niveau par niveau, les détails de la
+valeur sélectionnée à côté, et le vrai
+.B nix repl
+en dessous, où l'on tape ses propres commandes.
+Il est pensé d'abord pour les utilisateurs de lecteur d'écran (Orca) et du
+clavier, et tout aussi utilisable à la souris.
+.PP
+Tout argument que le navigateur ne connaît pas est passé à
+.BR "nix repl" ,
+par exemple
+.BR "\-\-file \(aq<nixpkgs>\(aq" ,
+une référence de flake comme
+.BR nixpkgs ,
+ou
+.BR ".#nixosConfigurations.ma\-machine" .
+.SH OPTIONS
+.TP
+.BI \-\-timeout " secondes"
+Délai maximal d'une évaluation de l'arbre, 10 par défaut.
+Les commandes tapées dans la console n'ont pas de limite\ ; Échap les annule.
+.TP
+.BI \-\-favorites " fichier"
+Fichier des favoris, par défaut
+.IR ~/.config/nix\-repl\-browser/favorites.json .
+.TP
+.BI \-\-nix " programme"
+La commande
+.B nix
+à lancer, par défaut
+.BR nix .
+.TP
+.BR \-h ", " \-\-help
+Affiche une aide courte et quitte.
+.SH FENÊTRE
+La fenêtre a quatre zones\ : l'arbre du scope à gauche, les détails du
+nœud sélectionné à droite, la ligne de commande de
+.B nix repl
+en bas, et la sortie du REPL au-dessus.
+Une barre d'état, tout en bas, montre le chemin courant et le résultat de
+la dernière action\ ; tout ce qui est annoncé au lecteur d'écran y est
+aussi écrit.
+.SH TOUCHES
+.SS Zones
+.TP
+.BR F6 ", " Maj+F6
+Zone suivante, précédente.
+.TP
+.BR Ctrl+1 " à " Ctrl+4
+Arbre, détails, commande, sortie du REPL.
+.SS Arbre
+.TP
+.BR Haut ", " Bas
+Nœud précédent, suivant.
+.TP
+.B Droite
+Déplier\ ; si déjà déplié, aller au premier enfant.
+.TP
+.B Gauche
+Replier\ ; si déjà replié, aller au parent.
+.TP
+.BR + ", " \-
+Déplier, replier.
+.TP
+.B Entrée
+Déplier ou replier\ ; sur une feuille, aller aux détails.
+.TP
+.I lettres
+Aller au prochain frère dont le nom commence ainsi.
+.TP
+.B F5
+Relire le nœud depuis le REPL.
+.SS Navigation
+.TP
+.B Ctrl+L
+Aller à un chemin, par exemple
+.B pkgs.python3Packages.requests
+ou
+.BR a."b.c"[0] .
+.TP
+.BR Alt+Gauche ", " Alt+Droite
+Précédent, suivant dans l'historique des sauts.
+.TP
+.B Ctrl+F
+Rechercher un nom, à profondeur bornée.
+.TP
+.B Ctrl+D
+Ajouter le nœud aux favoris.
+.TP
+.B Ctrl+B
+Liste des favoris\ : Entrée pour y aller, Suppr pour retirer.
+.SS Valeurs et commande
+.TP
+.B Ctrl+P
+Afficher la valeur dans la sortie, jusqu'à la profondeur choisie.
+.TP
+.B Ctrl+I
+Insérer le chemin du nœud dans la commande.
+.TP
+.B Ctrl+Maj+C
+Copier le chemin du nœud.
+.TP
+.BR Haut ", " Bas
+Dans la ligne de commande\ : commandes précédentes.
+.TP
+.B Échap
+Annuler l'évaluation en cours\ ; la session est restaurée.
+.TP
+.B F1
+Aide clavier.
+.TP
+.B Ctrl+Q
+Quitter.
+.SH FICHIERS
+.TP
+.I ~/.config/nix\-repl\-browser/favorites.json
+Favoris.
+.TP
+.I ~/.config/nix\-repl\-browser/window.json
+Taille de la fenêtre et position des séparateurs.
+.SH ENVIRONNEMENT
+.TP
+.B XDG_CONFIG_HOME
+Remplace
+.I ~/.config
+s'il est défini.
+.TP
+.BR LANGUAGE ", " LC_ALL ", " LC_MESSAGES ", " LANG
+Langue de l'interface, comme pour tout programme gettext.
+L'anglais et le français sont disponibles\ ; par exemple
+.B LANGUAGE=en nix\-repl\-browser
+force l'anglais.
+.SH LIMITES
+Le navigateur ne s'attache pas à un
+.B nix repl
+déjà ouvert dans un terminal\ : sa console est le REPL.
+Il fait une évaluation à la fois.
+.BR :e ", " :sh ", " :u ", " :i " et " :q
+sont refusées, car elles ouvriraient un éditeur ou un shell invisibles.
+.SH VOIR AUSSI
+.BR nix3\-repl (1)
+.PP
+Documentation complète\ :
+https:/\:/\:github.com/\:pcressant/\:nix\-repl\-gtk\-browser/\:blob/\:main/\:README.fr.md

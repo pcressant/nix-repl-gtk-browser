@@ -99,9 +99,16 @@ The top bar holds the path field and the Search, Favorites and Help
 buttons. The status bar, at the very bottom, shows the current path and
 the result of the last action.
 
-### Keyboard shortcuts
+### Getting help
 
-F1 shows them all in the application.
+- **F1** shows all keyboard shortcuts. Its *Full documentation* button
+  opens this page in the web browser, in the language of the interface.
+- **`man nix-repl-browser`** gives the manual in a terminal, in English or
+  French depending on the locale. It works offline.
+- This README, its French version and the changelog are also installed in
+  `share/doc/nix-repl-browser` of the package.
+
+### Keyboard shortcuts
 
 **Zones**
 

@@ -5,6 +5,10 @@
 - Everything announced to Orca is also shown in the status bar.
 - Window size, maximized state and separator positions are kept between
   sessions.
+- Manual page, in English and French (`man nix-repl-browser` follows the
+  locale); README and changelog installed in `share/doc`.
+- The help window has a button opening the full documentation in the web
+  browser, in the language of the interface.
 - Tree columns line up whatever the depth; zone titles in bold; room around
   the text of the details, output and help.
 

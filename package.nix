@@ -18,6 +18,9 @@ python3Packages.buildPythonApplication {
       ./pyproject.toml
       ./LICENSE
       ./README.md
+      ./README.fr.md
+      ./CHANGELOG.md
+      ./man
       ./nixreplbrowser
       ./data
       ./po
@@ -45,9 +48,13 @@ python3Packages.buildPythonApplication {
     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
   '';
 
-  # Applications menu entry.
+  # Menu entry, manual pages (English, and French picked by man under a
+  # French locale), and the documentation.
   postInstall = ''
     install -Dm644 data/io.github.pcressant.NixReplBrowser.desktop -t $out/share/applications
+    install -Dm644 man/nix-repl-browser.1 -t $out/share/man/man1
+    install -Dm644 man/fr/nix-repl-browser.1 -t $out/share/man/fr/man1
+    install -Dm644 README.md README.fr.md CHANGELOG.md -t $out/share/doc/nix-repl-browser
   '';
 
   # Pure tests during the build; those that need `nix repl` are skipped in

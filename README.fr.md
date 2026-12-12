@@ -101,9 +101,17 @@ La barre du haut contient le champ de chemin et les boutons Rechercher,
 Favoris et Aide. La barre d'état, tout en bas, montre le chemin courant et
 le résultat de la dernière action.
 
-### Raccourcis clavier
+### Obtenir de l'aide
 
-F1 les affiche tous dans l'application.
+- **F1** affiche tous les raccourcis clavier. Son bouton *Documentation
+  complète* ouvre cette page dans le navigateur web, dans la langue de
+  l'interface.
+- **`man nix-repl-browser`** donne le manuel dans un terminal, en français
+  ou en anglais selon la locale. Il marche hors ligne.
+- Ce README, sa version anglaise et le journal des versions sont aussi
+  installés dans `share/doc/nix-repl-browser` du paquet.
+
+### Raccourcis clavier
 
 **Zones**
 

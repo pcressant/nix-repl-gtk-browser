@@ -1080,9 +1080,27 @@ class BrowserWindow(Gtk.ApplicationWindow):
             getattr(box, f"set_margin_{side}")(8)
         box.append(_labelled(_("_Shortcuts (Escape to close)"), view, heading=True))
         box.append(_scrolled(view))
+        doc = Gtk.Button(label=_("Full _documentation (web browser)"), use_underline=True,
+                         halign=Gtk.Align.START)
+        doc.connect("clicked", lambda *_args: self.open_documentation(win))
+        box.append(doc)
         win.set_child(box)
         win.present()
         view.grab_focus()
+
+    def open_documentation(self, parent: Gtk.Window) -> None:
+        """Opens the documentation, in the interface language, in the web browser."""
+        def done(launcher, result):
+            try:
+                launcher.launch_finish(result)
+            except GLib.Error as exc:
+                msg = _("Cannot open the web browser ({error}). "
+                        "The manual is also available with: man nix-repl-browser").format(error=exc.message)
+                self.announce(msg, assertive=True)
+                return
+            self.announce(_("Documentation opened in the web browser"))
+
+        Gtk.UriLauncher.new(_(DOC_URL)).launch(parent, None, done)
 
     def add_favorite(self) -> None:
         node = self.selected_node()
@@ -1310,6 +1328,9 @@ class SearchWindow:
         self.b.reveal_after_dialog(row.path)
 
 
+# TRANSLATORS: address of the documentation in your language.
+DOC_URL = N_("https://github.com/pcressant/nix-repl-gtk-browser#readme")
+
 HELP_TEXT = N_("""Nix REPL Browser — keyboard shortcuts
 
 Zones
@@ -1344,6 +1365,8 @@ Command (the real nix repl)
 
 Escape: cancel the running evaluation (the session is restored)
 Ctrl+Q: quit
+
+Full documentation: the button below, or "man nix-repl-browser" in a terminal.
 """)
 
 
