@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Nix REPL Browser
+Name[fr]=Navigateur nix repl
+GenericName=Nix Browser
+GenericName[fr]=Navigateur Nix
+Comment=Explore the nix repl scope with the keyboard and Orca
+Comment[fr]=Explorer le scope de nix repl au clavier, avec Orca
+Exec=nix-repl-browser
+Icon=nix-snowflake
+Terminal=false
+Categories=Development;
+Keywords=nix;repl;nixpkgs;flake;
+StartupNotify=true
+StartupWMClass=io.github.nixreplbrowser

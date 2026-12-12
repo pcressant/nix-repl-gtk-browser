@@ -1,0 +1,955 @@
+# French translation of nix-repl-browser.
+# This file is distributed under the same license as the nix-repl-browser package.
+msgid ""
+msgstr ""
+"Project-Id-Version: nix-repl-browser\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 01:06+0100\n"
+"PO-Revision-Date: 2026-12-12 00:00+0100\n"
+"Last-Translator: pcressant\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: nixreplbrowser/describe.py:24
+#, python-brace-format
+msgid "{label}: {value}"
+msgstr "{label} : {value}"
+
+#: nixreplbrowser/describe.py:28
+#, python-brace-format
+msgid "{n} attribute"
+msgid_plural "{n} attributes"
+msgstr[0] "{n} attribut"
+msgstr[1] "{n} attributs"
+
+#: nixreplbrowser/describe.py:32
+#, python-brace-format
+msgid "{n} element"
+msgid_plural "{n} elements"
+msgstr[0] "{n} élément"
+msgstr[1] "{n} éléments"
+
+#: nixreplbrowser/describe.py:50
+#, python-brace-format
+msgid ", {n} optional argument"
+msgid_plural ", {n} optional arguments"
+msgstr[0] ", {n} argument facultatif"
+msgstr[1] ", {n} arguments facultatifs"
+
+#: nixreplbrowser/describe.py:53 nixreplbrowser/ui.py:1013
+#, python-brace-format
+msgid " and {n} other"
+msgid_plural " and {n} others"
+msgstr[0] " et {n} autre"
+msgstr[1] " et {n} autres"
+
+#: nixreplbrowser/describe.py:54
+#, python-brace-format
+msgid ", required argument: {names}"
+msgid_plural ", required arguments: {names}"
+msgstr[0] ", argument requis : {names}"
+msgstr[1] ", arguments requis : {names}"
+
+#: nixreplbrowser/describe.py:57
+#, python-brace-format
+msgid ", and {n} optional"
+msgid_plural ", and {n} optional"
+msgstr[0] ", et {n} facultatif"
+msgstr[1] ", et {n} facultatifs"
+
+#: nixreplbrowser/describe.py:64
+msgid "loading…"
+msgstr "chargement…"
+
+#: nixreplbrowser/describe.py:69
+msgid "callable set"
+msgstr "ensemble appelable"
+
+#: nixreplbrowser/describe.py:69 nixreplbrowser/describe.py:101
+msgid "set"
+msgstr "ensemble"
+
+#: nixreplbrowser/describe.py:72 nixreplbrowser/describe.py:250
+#, python-brace-format
+msgid "package {name}"
+msgstr "paquet {name}"
+
+#: nixreplbrowser/describe.py:72
+msgid "(unreadable name)"
+msgstr "(nom illisible)"
+
+#: nixreplbrowser/describe.py:75 nixreplbrowser/describe.py:103
+msgid "list"
+msgstr "liste"
+
+#: nixreplbrowser/describe.py:77 nixreplbrowser/describe.py:104
+#: nixreplbrowser/describe.py:184 nixreplbrowser/describe.py:252
+msgid "function"
+msgstr "fonction"
+
+#: nixreplbrowser/describe.py:79
+#, python-brace-format
+msgid "string “{text}”"
+msgstr "chaîne « {text} »"
+
+#: nixreplbrowser/describe.py:81
+#, python-brace-format
+msgid "integer {value}"
+msgstr "entier {value}"
+
+#: nixreplbrowser/describe.py:83
+#, python-brace-format
+msgid "float {value}"
+msgstr "décimal {value}"
+
+#: nixreplbrowser/describe.py:85
+msgid "boolean true"
+msgstr "booléen vrai"
+
+#: nixreplbrowser/describe.py:85
+msgid "boolean false"
+msgstr "booléen faux"
+
+#: nixreplbrowser/describe.py:89
+#, python-brace-format
+msgid "path {value}"
+msgstr "chemin {value}"
+
+#: nixreplbrowser/describe.py:92
+#, python-brace-format
+msgid "error: {message}"
+msgstr "erreur : {message}"
+
+#: nixreplbrowser/describe.py:92 nixreplbrowser/describe.py:111
+#: nixreplbrowser/describe.py:198 nixreplbrowser/describe.py:263
+msgid "error"
+msgstr "erreur"
+
+#: nixreplbrowser/describe.py:94 nixreplbrowser/describe.py:198
+msgid "timed out"
+msgstr "délai dépassé"
+
+#: nixreplbrowser/describe.py:96
+msgid "name not usable as a variable"
+msgstr "nom inutilisable comme variable"
+
+#: nixreplbrowser/describe.py:102
+msgid "package"
+msgstr "paquet"
+
+#: nixreplbrowser/describe.py:105
+msgid "string"
+msgstr "chaîne"
+
+#: nixreplbrowser/describe.py:106
+msgid "integer"
+msgstr "entier"
+
+#: nixreplbrowser/describe.py:107
+msgid "float"
+msgstr "décimal"
+
+#: nixreplbrowser/describe.py:108
+msgid "boolean"
+msgstr "booléen"
+
+#: nixreplbrowser/describe.py:110
+msgid "path"
+msgstr "chemin"
+
+#: nixreplbrowser/describe.py:112
+msgid "timeout"
+msgstr "délai"
+
+#: nixreplbrowser/describe.py:160
+msgid "Name"
+msgstr "Nom"
+
+#: nixreplbrowser/describe.py:161
+msgid "Short name"
+msgstr "Nom court"
+
+#: nixreplbrowser/describe.py:162
+msgid "Version"
+msgstr "Version"
+
+#: nixreplbrowser/describe.py:163
+msgid "Description"
+msgstr "Description"
+
+#: nixreplbrowser/describe.py:164
+msgid "Homepage"
+msgstr "Site"
+
+#: nixreplbrowser/describe.py:165
+msgid "System"
+msgstr "Système"
+
+#: nixreplbrowser/describe.py:171 nixreplbrowser/ui.py:653
+#: nixreplbrowser/ui.py:661 nixreplbrowser/ui.py:1069
+msgid "Path"
+msgstr "Chemin"
+
+#: nixreplbrowser/describe.py:174 nixreplbrowser/describe.py:184
+#: nixreplbrowser/describe.py:196 nixreplbrowser/describe.py:198
+#: nixreplbrowser/describe.py:202
+msgid "Type"
+msgstr "Type"
+
+#: nixreplbrowser/describe.py:174
+msgid "package (derivation)"
+msgstr "paquet (dérivation)"
+
+#: nixreplbrowser/describe.py:179
+msgid "Outputs"
+msgstr "Sorties"
+
+#: nixreplbrowser/describe.py:181
+msgid "Recipe"
+msgstr "Recette"
+
+#: nixreplbrowser/describe.py:189
+msgid "Required arguments"
+msgstr "Arguments requis"
+
+#: nixreplbrowser/describe.py:191
+msgid "Optional arguments"
+msgstr "Arguments facultatifs"
+
+#: nixreplbrowser/describe.py:193
+msgid "Argument"
+msgstr "Argument"
+
+#: nixreplbrowser/describe.py:193
+msgid "a single one, not destructured (x: …)"
+msgstr "un seul, non décomposé (x: …)"
+
+#: nixreplbrowser/describe.py:196
+#, python-brace-format
+msgid "string, {n} character"
+msgid_plural "string, {n} characters"
+msgstr[0] "chaîne, {n} caractère"
+msgstr[1] "chaîne, {n} caractères"
+
+#: nixreplbrowser/describe.py:200
+msgid "Message"
+msgstr "Message"
+
+#: nixreplbrowser/describe.py:205
+msgid "Defined in"
+msgstr "Défini dans"
+
+#: nixreplbrowser/describe.py:205
+#, python-brace-format
+msgid "{file}, line {line}, column {column}"
+msgstr "{file}, ligne {line}, colonne {column}"
+
+#: nixreplbrowser/describe.py:209 nixreplbrowser/describe.py:212
+msgid "Value"
+msgstr "Valeur"
+
+#: nixreplbrowser/describe.py:210
+msgid "… (truncated)"
+msgstr "… (tronqué)"
+
+#: nixreplbrowser/describe.py:215
+msgid "Documentation"
+msgstr "Documentation"
+
+#: nixreplbrowser/describe.py:234
+#, python-brace-format
+msgid "… {n} more attribute"
+msgid_plural "… {n} more attributes"
+msgstr[0] "… {n} attribut de plus"
+msgstr[1] "… {n} attributs de plus"
+
+#: nixreplbrowser/describe.py:246
+#, python-brace-format
+msgid "… {n} more element"
+msgid_plural "… {n} more elements"
+msgstr[0] "… {n} élément de plus"
+msgstr[1] "… {n} éléments de plus"
+
+#: nixreplbrowser/favorites.py:32
+#, python-brace-format
+msgid "unreadable favorites ({file}): {error}"
+msgstr "favoris illisibles ({file}) : {error}"
+
+#: nixreplbrowser/main.py:15
+msgid ""
+"Accessible GTK browser for nix repl. Unrecognised arguments are passed to "
+"nix repl (e.g. --file '<nixpkgs>', nixpkgs, .#nixosConfigurations.machine)."
+msgstr ""
+"Navigateur GTK accessible pour nix repl. Les arguments non reconnus sont "
+"passés à nix repl (ex. --file '<nixpkgs>', "
+"nixpkgs, .#nixosConfigurations.machine)."
+
+#: nixreplbrowser/main.py:17
+#, python-brace-format
+msgid ""
+"Examples: nix-repl-browser --file '<nixpkgs>'   |   nix-repl-browser "
+"nixpkgs   |   nix-repl-browser --expr 'import ./default.nix {}'"
+msgstr ""
+"Exemples : nix-repl-browser --file '<nixpkgs>'   |   nix-repl-browser "
+"nixpkgs   |   nix-repl-browser --expr 'import ./default.nix {}'"
+
+#: nixreplbrowser/main.py:21
+msgid ""
+"maximum time (s) for one evaluation of the tree, default 10. Typed commands "
+"have none: Escape cancels them."
+msgstr ""
+"délai max (s) d'une évaluation de l'arbre, défaut 10. Les commandes tapées "
+"n'en ont pas : Échap les annule."
+
+#: nixreplbrowser/main.py:23
+msgid "FILE"
+msgstr "FICHIER"
+
+#: nixreplbrowser/main.py:24
+msgid "favorites file (default: ~/.config/nix-repl-browser/favorites.json)"
+msgstr ""
+"fichier des favoris (défaut : ~/.config/nix-repl-browser/favorites.json)"
+
+#: nixreplbrowser/main.py:25
+msgid "PROGRAM"
+msgstr "PROGRAMME"
+
+#: nixreplbrowser/main.py:25
+msgid "nix command to use"
+msgstr "commande nix à utiliser"
+
+#: nixreplbrowser/main.py:35
+#, python-brace-format
+msgid "nix-repl-browser: command “{command}” not found"
+msgstr "nix-repl-browser : commande « {command} » introuvable"
+
+#: nixreplbrowser/paths.py:61 nixreplbrowser/paths.py:91
+msgid "empty path"
+msgstr "chemin vide"
+
+#: nixreplbrowser/paths.py:64
+#, python-brace-format
+msgid "{name} is not a usable variable name"
+msgstr "{name} n'est pas un nom de variable utilisable"
+
+#: nixreplbrowser/paths.py:87
+#, python-brace-format
+msgid "{message} (position {position} in “{text}”)"
+msgstr "{message} (position {position} dans « {text} »)"
+
+#: nixreplbrowser/paths.py:103
+msgid "missing closing quote"
+msgstr "guillemet fermant manquant"
+
+#: nixreplbrowser/paths.py:107
+msgid "incomplete escape"
+msgstr "échappement incomplet"
+
+#: nixreplbrowser/paths.py:121
+msgid "attribute name expected"
+msgstr "nom d'attribut attendu"
+
+#: nixreplbrowser/paths.py:131
+msgid "list index expected, e.g. [0]"
+msgstr "indice de liste attendu, ex. [0]"
+
+#: nixreplbrowser/paths.py:135
+#, python-brace-format
+msgid "unexpected character “{char}”"
+msgstr "caractère inattendu « {char} »"
+
+#: nixreplbrowser/paths.py:137
+msgid "attribute name expected after the dot"
+msgstr "nom d'attribut attendu après le point"
+
+#: nixreplbrowser/paths.py:148
+#, python-brace-format
+msgid "element {index}"
+msgstr "élément {index}"
+
+#: nixreplbrowser/repl.py:86
+msgid "unknown error"
+msgstr "erreur inconnue"
+
+#: nixreplbrowser/repl.py:126
+#, python-brace-format
+msgid "unreadable prelude: {error}"
+msgstr "prélude illisible : {error}"
+
+#: nixreplbrowser/repl.py:183
+msgid "a REPL command fits on one line"
+msgstr "une commande REPL tient sur une ligne"
+
+#: nixreplbrowser/repl.py:206
+#, python-brace-format
+msgid "unexpected REPL answer: {text}"
+msgstr "réponse inattendue du REPL : {text}"
+
+#: nixreplbrowser/repl.py:218
+msgid "the REPL is not running"
+msgstr "le REPL n'est pas lancé"
+
+#: nixreplbrowser/repl.py:259
+#, python-brace-format
+msgid "evaluation stopped after {seconds} s"
+msgstr "évaluation interrompue après {seconds} s"
+
+#: nixreplbrowser/repl.py:291
+msgid "evaluation cancelled"
+msgstr "évaluation annulée"
+
+#: nixreplbrowser/repl.py:293
+msgid "the REPL stopped while starting"
+msgstr "le REPL s'est arrêté au démarrage"
+
+#: nixreplbrowser/repl.py:295
+msgid "the nix repl process stopped"
+msgstr "le processus nix repl s'est arrêté"
+
+#: nixreplbrowser/repl.py:296
+#, python-brace-format
+msgid "the REPL crashed: {error}"
+msgstr "le REPL a planté : {error}"
+
+#: nixreplbrowser/session.py:23 nixreplbrowser/session.py:24
+msgid "opens an editor"
+msgstr "ouvre un éditeur"
+
+#: nixreplbrowser/session.py:25 nixreplbrowser/session.py:26
+msgid "opens a shell"
+msgstr "ouvre un shell"
+
+#: nixreplbrowser/session.py:27
+msgid "installs into the profile"
+msgstr "installe dans le profil"
+
+#: nixreplbrowser/session.py:28 nixreplbrowser/session.py:29
+msgid "would quit the REPL"
+msgstr "quitterait le REPL"
+
+#: nixreplbrowser/session.py:75
+msgid "syntax error"
+msgstr "erreur de syntaxe"
+
+#: nixreplbrowser/session.py:122
+#, python-brace-format
+msgid "{command} {reason}: not available in the browser"
+msgstr "{command} {reason} : non disponible dans le navigateur"
+
+#: nixreplbrowser/session.py:136
+#, python-brace-format
+msgid "syntax error: {error}"
+msgstr "erreur de syntaxe : {error}"
+
+#: nixreplbrowser/session.py:148
+#, python-brace-format
+msgid "{name} is reserved for the browser"
+msgstr "{name} est réservé au navigateur"
+
+#: nixreplbrowser/session.py:247
+msgid "error (message unavailable)"
+msgstr "erreur (message indisponible)"
+
+#: nixreplbrowser/ui.py:185
+msgid "empty"
+msgstr "vide"
+
+#: nixreplbrowser/ui.py:185 nixreplbrowser/ui.py:519
+#, python-brace-format
+msgid "{n} child"
+msgid_plural "{n} children"
+msgstr[0] "{n} enfant"
+msgstr[1] "{n} enfants"
+
+#: nixreplbrowser/ui.py:189
+#, python-brace-format
+msgid "{n} result"
+msgid_plural "{n} results"
+msgstr[0] "{n} résultat"
+msgstr[1] "{n} résultats"
+
+#: nixreplbrowser/ui.py:195
+msgid "Nix REPL Browser"
+msgstr "Navigateur REPL Nix"
+
+#: nixreplbrowser/ui.py:233
+msgid "← Back"
+msgstr "← Précédent"
+
+#: nixreplbrowser/ui.py:233
+msgid "Alt+Left"
+msgstr "Alt+Gauche"
+
+#: nixreplbrowser/ui.py:235
+msgid "Forward →"
+msgstr "Suivant →"
+
+#: nixreplbrowser/ui.py:235
+msgid "Alt+Right"
+msgstr "Alt+Droite"
+
+#: nixreplbrowser/ui.py:237
+msgid "e.g. pkgs.python3Packages.requests"
+msgstr "ex. pkgs.python3Packages.requests"
+
+#: nixreplbrowser/ui.py:239
+msgid "Search…"
+msgstr "Rechercher…"
+
+#: nixreplbrowser/ui.py:241
+msgid "Favorites…"
+msgstr "Favoris…"
+
+#: nixreplbrowser/ui.py:243
+msgid "Help"
+msgstr "Aide"
+
+#: nixreplbrowser/ui.py:247
+msgid "_Go to:"
+msgstr "_Aller à :"
+
+#: nixreplbrowser/ui.py:269
+msgid "Scope _tree"
+msgstr "_Arbre du scope"
+
+#: nixreplbrowser/ui.py:278
+msgid "Show value"
+msgstr "Afficher la valeur"
+
+#: nixreplbrowser/ui.py:280
+msgid "Copy path"
+msgstr "Copier le chemin"
+
+#: nixreplbrowser/ui.py:280
+msgid "Ctrl+Shift+C"
+msgstr "Ctrl+Maj+C"
+
+#: nixreplbrowser/ui.py:282
+msgid "Insert into command"
+msgstr "Insérer dans la commande"
+
+#: nixreplbrowser/ui.py:284
+msgid "Add to favorites…"
+msgstr "Ajouter aux favoris…"
+
+#: nixreplbrowser/ui.py:287 nixreplbrowser/ui.py:1177
+msgid "De_pth:"
+msgstr "Pro_fondeur :"
+
+#: nixreplbrowser/ui.py:294
+msgid "_Details"
+msgstr "_Détails"
+
+#: nixreplbrowser/ui.py:309
+#, python-brace-format
+msgid "nix repl command, e.g. pkgs = import <nixpkgs> {}"
+msgstr "commande nix repl, ex. pkgs = import <nixpkgs> {}"
+
+#: nixreplbrowser/ui.py:315
+msgid "REPL _output"
+msgstr "_Sortie du REPL"
+
+#: nixreplbrowser/ui.py:318
+msgid "_Command:"
+msgstr "_Commande :"
+
+#: nixreplbrowser/ui.py:388
+#, python-brace-format
+msgid "{task} in progress… (Escape to cancel)"
+msgstr "{task} en cours… (Échap pour annuler)"
+
+#: nixreplbrowser/ui.py:389
+#, python-brace-format
+msgid "{task} in progress, Escape to cancel"
+msgstr "{task} en cours, Échap pour annuler"
+
+#: nixreplbrowser/ui.py:396
+msgid "cancelled"
+msgstr "annulé"
+
+#: nixreplbrowser/ui.py:398
+#, python-brace-format
+msgid "{error} (REPL session restarted)"
+msgstr "{error} (session REPL relancée)"
+
+#: nixreplbrowser/ui.py:404
+msgid "Starting the REPL…"
+msgstr "Démarrage du REPL…"
+
+#: nixreplbrowser/ui.py:410
+#, python-brace-format
+msgid "The REPL did not start: {error}"
+msgstr "Le REPL n'a pas démarré : {error}"
+
+#: nixreplbrowser/ui.py:423
+#, python-brace-format
+msgid "REPL ready: {n} variable in scope."
+msgid_plural "REPL ready: {n} variables in scope."
+msgstr[0] "REPL prêt : {n} variable dans le scope."
+msgstr[1] "REPL prêt : {n} variables dans le scope."
+
+#: nixreplbrowser/ui.py:425
+#, python-brace-format
+msgid "REPL ready, {n} variable in scope"
+msgid_plural "REPL ready, {n} variables in scope"
+msgstr[0] "REPL prêt, {n} variable dans le scope"
+msgstr[1] "REPL prêt, {n} variables dans le scope"
+
+#: nixreplbrowser/ui.py:429
+#, python-brace-format
+msgid ""
+"Empty scope. Type a command, for example: pkgs = import <nixpkgs> {}   "
+"or   :lf ."
+msgstr ""
+"Scope vide. Tapez une commande, par exemple : pkgs = import <nixpkgs> {}   "
+"ou   :lf ."
+
+#: nixreplbrowser/ui.py:433
+#, python-brace-format
+msgid "REPL ready. {hint}"
+msgstr "REPL prêt. {hint}"
+
+#: nixreplbrowser/ui.py:436
+msgid "starting the REPL"
+msgstr "démarrage du REPL"
+
+#: nixreplbrowser/ui.py:514
+msgid "no children"
+msgstr "pas d'enfants"
+
+#: nixreplbrowser/ui.py:525
+#, python-brace-format
+msgid "expanding {path}"
+msgstr "dépliage de {path}"
+
+#: nixreplbrowser/ui.py:553
+#, python-brace-format
+msgid "Previews unavailable: {error}"
+msgstr "Aperçus indisponibles : {error}"
+
+#: nixreplbrowser/ui.py:601
+msgid "expanded"
+msgstr "déplié"
+
+#: nixreplbrowser/ui.py:601 nixreplbrowser/ui.py:728
+msgid "collapsed"
+msgstr "replié"
+
+#: nixreplbrowser/ui.py:603
+#, python-brace-format
+msgid "{index} of {count}"
+msgstr "{index} sur {count}"
+
+#: nixreplbrowser/ui.py:604
+#, python-brace-format
+msgid "level {level}, {position}"
+msgstr "niveau {level}, {position}"
+
+#: nixreplbrowser/ui.py:654
+msgid "This name cannot be used as a Nix variable."
+msgstr "Ce nom n'est pas utilisable comme variable Nix."
+
+#: nixreplbrowser/ui.py:662
+msgid "Error"
+msgstr "Erreur"
+
+#: nixreplbrowser/ui.py:674
+#, python-brace-format
+msgid "details of {path}"
+msgstr "détails de {path}"
+
+#: nixreplbrowser/ui.py:774
+#, python-brace-format
+msgid "no name starts with {prefix}"
+msgstr "aucun nom ne commence par {prefix}"
+
+#: nixreplbrowser/ui.py:804
+#, python-brace-format
+msgid "Cannot expand {path}: {error}"
+msgstr "Impossible de déplier {path} : {error}"
+
+#: nixreplbrowser/ui.py:810
+msgid "The REPL is not ready yet"
+msgstr "Le REPL n'est pas encore prêt"
+
+#: nixreplbrowser/ui.py:817
+msgid "the scope"
+msgstr "le scope"
+
+#: nixreplbrowser/ui.py:818
+#, python-brace-format
+msgid "“{name}” not found in {where}"
+msgstr "« {name} » introuvable dans {where}"
+
+#: nixreplbrowser/ui.py:822
+#, python-brace-format
+msgid "“{name}” could not be shown"
+msgstr "« {name} » n'a pas pu être affiché"
+
+#: nixreplbrowser/ui.py:858
+msgid "start of history"
+msgstr "début de l'historique"
+
+#: nixreplbrowser/ui.py:867
+msgid "end of history"
+msgstr "fin de l'historique"
+
+#: nixreplbrowser/ui.py:916
+#, python-brace-format
+msgid "value of {path} (depth {depth})"
+msgstr "valeur de {path} (profondeur {depth})"
+
+#: nixreplbrowser/ui.py:919
+#, python-brace-format
+msgid "Value shown in the output, {n} line. Control 4 to read it."
+msgid_plural "Value shown in the output, {n} lines. Control 4 to read it."
+msgstr[0] "Valeur affichée dans la sortie, {n} ligne. Contrôle 4 pour la lire."
+msgstr[1] ""
+"Valeur affichée dans la sortie, {n} lignes. Contrôle 4 pour la lire."
+
+#: nixreplbrowser/ui.py:923
+#, python-brace-format
+msgid "showing {path}"
+msgstr "affichage de {path}"
+
+#: nixreplbrowser/ui.py:931
+#, python-brace-format
+msgid "copied: {text}"
+msgstr "copié : {text}"
+
+#: nixreplbrowser/ui.py:960
+#, python-brace-format
+msgid "{name} reloaded"
+msgstr "{name} relu"
+
+#: nixreplbrowser/ui.py:965
+#, python-brace-format
+msgid "Cancelled: {task}"
+msgstr "Annulé : {task}"
+
+#: nixreplbrowser/ui.py:966
+#, python-brace-format
+msgid "{task} cancelled"
+msgstr "{task} annulé"
+
+#: nixreplbrowser/ui.py:1007
+msgid "done"
+msgstr "fait"
+
+#: nixreplbrowser/ui.py:1009
+msgid "… more in the output, control 4"
+msgstr "… suite dans la sortie, contrôle 4"
+
+#: nixreplbrowser/ui.py:1014
+#, python-brace-format
+msgid "Added to scope: {names}"
+msgstr "Ajouté au scope : {names}"
+
+#: nixreplbrowser/ui.py:1018
+msgid "command"
+msgstr "commande"
+
+#: nixreplbrowser/ui.py:1045
+msgid "Keyboard help"
+msgstr "Aide clavier"
+
+#: nixreplbrowser/ui.py:1051
+msgid "_Shortcuts (Escape to close)"
+msgstr "_Raccourcis (Échap pour fermer)"
+
+#: nixreplbrowser/ui.py:1061
+msgid "Add to favorites"
+msgstr "Ajouter aux favoris"
+
+#: nixreplbrowser/ui.py:1064
+msgid "Add"
+msgstr "Ajouter"
+
+#: nixreplbrowser/ui.py:1065
+msgid "Cancel"
+msgstr "Annuler"
+
+#: nixreplbrowser/ui.py:1070
+msgid "Favorite _name:"
+msgstr "_Nom du favori :"
+
+#: nixreplbrowser/ui.py:1084
+#, python-brace-format
+msgid "favorite {name} added"
+msgstr "favori {name} ajouté"
+
+#: nixreplbrowser/ui.py:1093
+msgid "Favorites"
+msgstr "Favoris"
+
+#: nixreplbrowser/ui.py:1100
+msgid "No favorites. Ctrl+D adds the selected node."
+msgstr "Aucun favori. Ctrl+D ajoute le nœud sélectionné."
+
+#: nixreplbrowser/ui.py:1105
+msgid "_Favorites (Enter to go there, Delete to remove)"
+msgstr "_Favoris (Entrée pour y aller, Suppr pour retirer)"
+
+#: nixreplbrowser/ui.py:1122
+#, python-brace-format
+msgid "favorite {name} removed"
+msgstr "favori {name} retiré"
+
+#: nixreplbrowser/ui.py:1148
+msgid "Search for a name"
+msgstr "Rechercher un nom"
+
+#: nixreplbrowser/ui.py:1162
+#, python-brace-format
+msgid "Only in the selected node: {path}"
+msgstr "Seulement dans le nœud sélectionné : {path}"
+
+#: nixreplbrowser/ui.py:1163
+msgid "none"
+msgstr "aucun"
+
+#: nixreplbrowser/ui.py:1166
+msgid "Search"
+msgstr "Chercher"
+
+#: nixreplbrowser/ui.py:1174
+msgid "_Name containing:"
+msgstr "_Nom contenant :"
+
+#: nixreplbrowser/ui.py:1183
+msgid "_Results"
+msgstr "_Résultats"
+
+#: nixreplbrowser/ui.py:1232 nixreplbrowser/ui.py:1252
+msgid "Search stopped"
+msgstr "Recherche arrêtée"
+
+#: nixreplbrowser/ui.py:1233
+#, python-brace-format
+msgid "Search interrupted: {error}"
+msgstr "Recherche interrompue : {error}"
+
+#: nixreplbrowser/ui.py:1242
+#, python-brace-format
+msgid "{results}, {visited}… (Escape to stop)"
+msgstr "{results}, {visited}… (Échap pour arrêter)"
+
+#: nixreplbrowser/ui.py:1244
+#, python-brace-format
+msgid "{n} node explored"
+msgid_plural "{n} nodes explored"
+msgstr[0] "{n} nœud exploré"
+msgstr[1] "{n} nœuds explorés"
+
+#: nixreplbrowser/ui.py:1248
+#, python-brace-format
+msgid "{n} result so far"
+msgid_plural "{n} results so far"
+msgstr[0] "{n} résultat pour l'instant"
+msgstr[1] "{n} résultats pour l'instant"
+
+#: nixreplbrowser/ui.py:1250
+msgid "Search finished"
+msgstr "Recherche terminée"
+
+#: nixreplbrowser/ui.py:1254 nixreplbrowser/ui.py:1258
+msgid "search"
+msgstr "recherche"
+
+#: nixreplbrowser/ui.py:1256
+msgid "Searching…"
+msgstr "Recherche…"
+
+#: nixreplbrowser/ui.py:1268
+#, python-brace-format
+msgid "{how}: {results}."
+msgstr "{how} : {results}."
+
+#: nixreplbrowser/ui.py:1270
+msgid "Enter on a result to go there."
+msgstr "Entrée sur un résultat pour y aller."
+
+#: nixreplbrowser/ui.py:1283
+msgid ""
+"Nix REPL Browser — keyboard shortcuts\n"
+"\n"
+"Zones\n"
+"  F6 / Shift+F6: next / previous zone\n"
+"  Ctrl+1: tree — Ctrl+2: details — Ctrl+3: command — Ctrl+4: REPL output\n"
+"\n"
+"Tree\n"
+"  Up / Down: previous / next node\n"
+"  Right: expand; if already expanded, go to the first child\n"
+"  Left: collapse; if already collapsed, go to the parent\n"
+"  + / -: expand / collapse\n"
+"  Enter: expand or collapse; on a leaf, go to the details\n"
+"  Letters: go to the next sibling whose name starts that way\n"
+"  F5: read the node again from the REPL\n"
+"\n"
+"Navigation\n"
+"  Ctrl+L: go to a path, e.g. pkgs.python3Packages.requests\n"
+"          (special names in quotes, indices in brackets: a.\"b.c\"[0])\n"
+"  Alt+Left / Alt+Right: back / forward in the jump history\n"
+"  Ctrl+F: search for a name (bounded depth)\n"
+"  Ctrl+D: add the node to favorites — Ctrl+B: list of favorites\n"
+"\n"
+"Values\n"
+"  Ctrl+P: show the node's value (depth from the Depth field) in the output\n"
+"  Ctrl+I: insert the node's path into the command\n"
+"  Ctrl+Shift+C: copy the path\n"
+"\n"
+"Command (the real nix repl)\n"
+"  Any nix repl line: x = expr, :l <nixpkgs>, :lf ., :a expr, :t expr, :doc "
+"expr, :b expr…\n"
+"  Up / Down: previous commands\n"
+"  Defined variables appear in the tree.\n"
+"\n"
+"Escape: cancel the running evaluation (the session is restored)\n"
+"Ctrl+Q: quit\n"
+msgstr ""
+"Navigateur REPL Nix — raccourcis clavier\n"
+"\n"
+"Zones\n"
+"  F6 / Maj+F6 : zone suivante / précédente\n"
+"  Ctrl+1 : arbre — Ctrl+2 : détails — Ctrl+3 : commande — Ctrl+4 : sortie du "
+"REPL\n"
+"\n"
+"Arbre\n"
+"  Haut / Bas : nœud précédent / suivant\n"
+"  Droite : déplier ; si déjà déplié, aller au premier enfant\n"
+"  Gauche : replier ; si déjà replié, aller au parent\n"
+"  + / - : déplier / replier\n"
+"  Entrée : déplier ou replier ; sur une feuille, aller aux détails\n"
+"  Lettres : aller au prochain frère dont le nom commence ainsi\n"
+"  F5 : relire le nœud depuis le REPL\n"
+"\n"
+"Navigation\n"
+"  Ctrl+L : aller à un chemin, ex. pkgs.python3Packages.requests\n"
+"           (noms spéciaux entre guillemets, indices entre crochets : a."
+"\"b.c\"[0])\n"
+"  Alt+Gauche / Alt+Droite : précédent / suivant dans l'historique des sauts\n"
+"  Ctrl+F : rechercher un nom (profondeur bornée)\n"
+"  Ctrl+D : ajouter le nœud aux favoris — Ctrl+B : liste des favoris\n"
+"\n"
+"Valeurs\n"
+"  Ctrl+P : afficher la valeur du nœud (profondeur du champ Profondeur) dans "
+"la sortie\n"
+"  Ctrl+I : insérer le chemin du nœud dans la commande\n"
+"  Ctrl+Maj+C : copier le chemin\n"
+"\n"
+"Commande (le vrai nix repl)\n"
+"  Toute ligne de nix repl : x = expr, :l <nixpkgs>, :lf ., :a expr, :t "
+"expr, :doc expr, :b expr…\n"
+"  Haut / Bas : commandes précédentes\n"
+"  Les variables définies apparaissent dans l'arbre.\n"
+"\n"
+"Échap : annuler l'évaluation en cours (la session est restaurée)\n"
+"Ctrl+Q : quitter\n"
+
+#: nixreplbrowser/worker.py:69
+msgid "evaluation"
+msgstr "évaluation"
