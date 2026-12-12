@@ -10,7 +10,7 @@ root=$(cd "$here/../.." && pwd)
 unset WAYLAND_DISPLAY
 export GDK_BACKEND=x11
 if [ "${1:-}" != "--inner" ]; then
-  exec env SCENARIO="${SCENARIO:-}" APP_CMD="${APP_CMD:-}" APP_ARGS="${APP_ARGS:-}" ORCA_LOG="${ORCA_LOG:-}" dbus-run-session -- xvfb-run -a -s "-screen 0 1280x900x24" "$0" --inner
+  exec env SCENARIO="${SCENARIO:-}" APP_CMD="${APP_CMD:-}" APP_ARGS="${APP_ARGS:-}" ORCA_LOG="${ORCA_LOG:-}" APP_LANGUAGE="${APP_LANGUAGE:-}" dbus-run-session -- xvfb-run -a -s "-screen 0 1280x900x24" "$0" --inner
 fi
 libexec=${AT_SPI_LIBEXEC:-$(dirname "$(readlink -f "$(command -v at-spi-bus-launcher 2>/dev/null || echo /nonexistent)")")}
 if [ ! -x "$libexec/at-spi-bus-launcher" ]; then
@@ -39,7 +39,7 @@ if [ -n "${ORCA_LOG:-}" ]; then
   sleep 4
 fi
 export NIXREPLBROWSER_LOG=$(mktemp)
-export LANGUAGE=en LC_MESSAGES=C.UTF-8
+export LANGUAGE=${APP_LANGUAGE:-en} LC_MESSAGES=C.UTF-8
 export XDG_CONFIG_HOME=$(mktemp -d)
 cd "$root"
 ${APP_CMD:-python3 -B -m nixreplbrowser} ${APP_ARGS:---timeout 3 --file tests/fixture.nix} >"$XDG_CONFIG_HOME/app.log" 2>&1 &

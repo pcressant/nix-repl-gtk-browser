@@ -29,6 +29,7 @@ from .i18n import N_, _, ngettext  # noqa: E402
 from .paths import (Path, PathSyntaxError, format_path, is_identifier,  # noqa: E402
                     parse_path, seg_label, seg_spoken)
 from .repl import ReplCancelled, ReplCrashed, ReplTimeout  # noqa: E402
+from .windowstate import WindowState  # noqa: E402
 from .worker import HIGH, LOW, NORMAL, Worker  # noqa: E402
 
 INFO_BATCH = 100
@@ -126,11 +127,22 @@ class ChildModel(GObject.Object, Gio.ListModel):
 # ---------------------------------------------------------------- window
 
 
-def _labelled(text: str, widget: Gtk.Widget) -> Gtk.Label:
-    """Visible label + mnemonic + "labelled by" relation for Orca."""
+def _labelled(text: str, widget: Gtk.Widget, heading: bool = False) -> Gtk.Label:
+    """Visible label + mnemonic + "labelled by" relation for Orca.
+    `heading`: title of a zone, shown in bold."""
     lbl = Gtk.Label(label=text, use_underline=True, xalign=0)
     lbl.set_mnemonic_widget(widget)
+    if heading:
+        lbl.add_css_class("heading")
     return lbl
+
+
+def _text_view(**props) -> Gtk.TextView:
+    """Read-only text zone, with some room around the text."""
+    view = Gtk.TextView(editable=False, cursor_visible=True, **props)
+    for side in ("top", "bottom", "left", "right"):
+        getattr(view, f"set_{side}_margin")(8)
+    return view
 
 
 def _text_row(text: str) -> Gtk.ListBoxRow:
@@ -197,7 +209,11 @@ class BrowserWindow(Gtk.ApplicationWindow):
         self.session = worker.session
         self.favorites = favorites
         self.history = History()
-        self.set_default_size(1200, 800)
+        self.geometry = WindowState.load()
+        self.set_default_size(self.geometry.width, self.geometry.height)
+        if self.geometry.maximized:
+            self.maximize()
+        self.connect("close-request", self._save_geometry)
 
         self.root = Node(None, None, 0)
         self.root.model = ChildModel(self.root, self._load_children)
@@ -266,13 +282,11 @@ class BrowserWindow(Gtk.ApplicationWindow):
         self.listview.add_controller(keys)
         self.listview.connect("activate", self._on_tree_activate)
         tree_box = _FocusEntryBox(self._focus_selected_row, orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        tree_box.append(_labelled(_("Scope _tree"), self.listview))
+        tree_box.append(_labelled(_("Scope _tree"), self.listview, heading=True))
         tree_box.append(_scrolled(self.listview))
 
         # details
-        self.details_view = Gtk.TextView(editable=False, cursor_visible=True,
-                                         wrap_mode=Gtk.WrapMode.WORD_CHAR)
-        self.details_view.set_left_margin(6)
+        self.details_view = _text_view(wrap_mode=Gtk.WrapMode.WORD_CHAR)
         self.depth_spin = Gtk.SpinButton.new_with_range(1, 8, 1)
         self.depth_spin.set_value(2)
         show_btn = Gtk.Button(label=_("Show value"), tooltip_text="Ctrl+P")
@@ -291,35 +305,35 @@ class BrowserWindow(Gtk.ApplicationWindow):
         for w in (copy_btn, insert_btn, favadd_btn):
             more_box.append(w)
         details_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        details_box.append(_labelled(_("_Details"), self.details_view))
+        details_box.append(_labelled(_("_Details"), self.details_view, heading=True))
         details_box.append(_scrolled(self.details_view))
         details_box.append(depth_box)
         details_box.append(more_box)
 
-        top = Gtk.Paned(orientation=Gtk.Orientation.HORIZONTAL, position=640)
+        self.top_paned = top = Gtk.Paned(orientation=Gtk.Orientation.HORIZONTAL,
+                                         position=self.geometry.tree_width)
         top.set_start_child(tree_box)
         top.set_end_child(details_box)
         top.set_shrink_start_child(False)
         top.set_shrink_end_child(False)
 
         # console
-        self.output_view = Gtk.TextView(editable=False, cursor_visible=True, monospace=True,
-                                        wrap_mode=Gtk.WrapMode.WORD_CHAR)
-        self.output_view.set_left_margin(6)
+        self.output_view = _text_view(monospace=True, wrap_mode=Gtk.WrapMode.WORD_CHAR)
         self.cmd_entry = Gtk.Entry(hexpand=True, placeholder_text=_("nix repl command, e.g. pkgs = import <nixpkgs> {}"))
         self.cmd_entry.connect("activate", self._on_cmd_activate)
         ck = Gtk.EventControllerKey()
         ck.connect("key-pressed", self._on_cmd_key)
         self.cmd_entry.add_controller(ck)
         console = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        console.append(_labelled(_("REPL _output"), self.output_view))
+        console.append(_labelled(_("REPL _output"), self.output_view, heading=True))
         console.append(_scrolled(self.output_view))
         cmd_line = Gtk.Box(spacing=6)
         cmd_line.append(_labelled(_("_Command:"), self.cmd_entry))
         cmd_line.append(self.cmd_entry)
         console.append(cmd_line)
 
-        main = Gtk.Paned(orientation=Gtk.Orientation.VERTICAL, position=520)
+        self.main_paned = main = Gtk.Paned(orientation=Gtk.Orientation.VERTICAL,
+                                           position=self.geometry.top_height)
         main.set_start_child(top)
         main.set_end_child(console)
         main.set_vexpand(True)
@@ -359,12 +373,24 @@ class BrowserWindow(Gtk.ApplicationWindow):
             self.add_action(act)
             app.set_accels_for_action(f"win.{name}", accels)
 
+    def _save_geometry(self, *_args) -> bool:
+        g = self.geometry
+        g.maximized = self.is_maximized()
+        if not g.maximized:  # keep the normal size to come back to
+            g.width, g.height = self.get_default_size()
+        g.tree_width = self.top_paned.get_position()
+        g.top_height = self.main_paned.get_position()
+        g.save()
+        return False  # let the window close
+
     # ------------------------------------------------------------ announcements / state
 
     def announce(self, msg: str, assertive: bool = False) -> None:
         prio = (Gtk.AccessibleAnnouncementPriority.HIGH if assertive
                 else Gtk.AccessibleAnnouncementPriority.MEDIUM)
         self.announce_msg = msg  # for the tests
+        # What Orca hears is also shown, for those who look at the screen.
+        self.set_status(msg[:1].upper() + msg[1:])
         try:
             super().announce(msg, prio)
         except (AttributeError, TypeError):
@@ -563,12 +589,16 @@ class BrowserWindow(Gtk.ApplicationWindow):
         # "collapsed button", then each column). Checked with Orca 51.
         hide = Gtk.AccessibleRole.PRESENTATION
         box = Gtk.Box(spacing=12, accessible_role=hide)
-        exp = Gtk.TreeExpander(accessible_role=hide)
+        # The name column (indentation included) has a fixed minimum width, and
+        # leaves keep the room of the triangle: the type and preview columns
+        # line up whatever the depth. A longer name only pushes its own row.
+        exp = Gtk.TreeExpander(accessible_role=hide, indent_for_icon=True)
+        exp.set_size_request(260, -1)
         exp.set_can_focus(False)
         exp.set_focusable(False)
         name = Gtk.Label(xalign=0, accessible_role=hide)
         exp.set_child(name)
-        tag = Gtk.Label(xalign=0, width_chars=9, accessible_role=hide)
+        tag = Gtk.Label(xalign=0, width_chars=10, accessible_role=hide)
         tag.add_css_class("dim-label")
         prev = Gtk.Label(xalign=0, ellipsize=3, hexpand=True, accessible_role=hide)
         prev.add_css_class("dim-label")
@@ -1043,12 +1073,12 @@ class BrowserWindow(Gtk.ApplicationWindow):
 
     def open_help(self) -> None:
         win = self._dialog(_("Keyboard help"))
-        view = Gtk.TextView(editable=False, cursor_visible=True, wrap_mode=Gtk.WrapMode.WORD)
+        view = _text_view(wrap_mode=Gtk.WrapMode.WORD)
         view.get_buffer().set_text(_(HELP_TEXT))
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         for side in ("top", "bottom", "start", "end"):
             getattr(box, f"set_margin_{side}")(8)
-        box.append(_labelled(_("_Shortcuts (Escape to close)"), view))
+        box.append(_labelled(_("_Shortcuts (Escape to close)"), view, heading=True))
         box.append(_scrolled(view))
         win.set_child(box)
         win.present()
@@ -1102,7 +1132,7 @@ class BrowserWindow(Gtk.ApplicationWindow):
             row = _text_row(D.field(name, format_path(path)))
             row.fav = (name, path)
             lb.append(row)
-        box.append(_labelled(_("_Favorites (Enter to go there, Delete to remove)"), lb))
+        box.append(_labelled(_("_Favorites (Enter to go there, Delete to remove)"), lb, heading=True))
         box.append(_scrolled(lb))
         win.set_child(box)
 
@@ -1180,7 +1210,7 @@ class SearchWindow:
         box.append(line)
         box.append(self.in_node)
         box.append(self.state)
-        box.append(_labelled(_("_Results"), self.results))
+        box.append(_labelled(_("_Results"), self.results, heading=True))
         box.append(_scrolled(self.results))
         self.win.set_child(box)
         self.win.connect("close-request", self._on_close)

@@ -7,6 +7,7 @@ import unittest
 from nixreplbrowser import i18n
 from nixreplbrowser.favorites import Favorites
 from nixreplbrowser.history import History
+from nixreplbrowser.windowstate import WindowState
 from nixreplbrowser.worker import HIGH, LOW, Worker
 
 
@@ -85,6 +86,28 @@ class HistoryTest(unittest.TestCase):
         self.assertEqual(h.forward(("a",)), ("b",))
         h.jumped(("b",))          # new jump: the future is forgotten
         self.assertFalse(h.can_forward)
+
+
+class WindowStateTest(unittest.TestCase):
+    def test_roundtrip_and_defaults(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "sub", "window.json")
+            self.assertEqual(WindowState.load(path), WindowState())
+            WindowState(width=900, height=700, maximized=True, tree_width=300).save(path)
+            g = WindowState.load(path)
+            self.assertEqual((g.width, g.height, g.maximized, g.tree_width), (900, 700, True, 300))
+
+    def test_bad_values_are_ignored(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "window.json")
+            with open(path, "w") as fh:
+                fh.write('{"width": -5, "height": "big", "maximized": 1, "tree_width": 400}')
+            g = WindowState.load(path)
+            self.assertEqual((g.width, g.height, g.maximized, g.tree_width),
+                             (1200, 800, False, 400))
+            with open(path, "w") as fh:
+                fh.write("[1, 2]")
+            self.assertEqual(WindowState.load(path), WindowState())
 
 
 if __name__ == "__main__":

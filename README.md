@@ -30,6 +30,11 @@ Without flakes: `nix-build`, then `./result/bin/nix-repl-browser`.
 Once the package is installed, the browser appears in the applications menu
 under Development.
 
+It works just as well with the mouse and without a screen reader: everything
+Orca announces is also shown in the status bar, and the window size and the
+position of its separators are kept between sessions
+(`~/.config/nix-repl-browser/window.json`).
+
 ## Language
 
 The interface is in English, translated into French. The language follows
@@ -121,7 +126,8 @@ ORCA_LOG=/tmp/orca.log tests/gui/run.sh         # + an isolated Orca; read "SPEE
 ```
 
 The interface scenarios check the English texts: `run.sh` starts the
-application with `LANGUAGE=en`. The unit tests force English too, and
+application with `LANGUAGE=en` (`APP_LANGUAGE=fr` to watch it in French; the checks
+themselves expect English). The unit tests force English too, and
 `tests/test_i18n.py` checks that every catalog is complete and keeps its
 fields.
 

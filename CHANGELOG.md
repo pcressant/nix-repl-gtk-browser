@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Everything announced to Orca is also shown in the status bar.
+- Window size, maximized state and separator positions are kept between
+  sessions.
+- Tree columns line up whatever the depth; zone titles in bold; room around
+  the text of the details, output and help.
+
 ## 0.2.0 — 2026-12-12
 
 First release.

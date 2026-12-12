@@ -26,6 +26,11 @@ par défaut), `--favorites FICHIER`, `--nix BINAIRE`.
 
 Sans flakes : `nix-build` puis `./result/bin/nix-repl-browser`.
 
+Elle s'utilise aussi bien à la souris et sans lecteur d'écran : tout ce
+qu'Orca annonce s'affiche aussi dans la barre d'état, et la taille de la
+fenêtre et la position de ses séparateurs sont gardées d'une session à
+l'autre (`~/.config/nix-repl-browser/window.json`).
+
 ## Langue
 
 L'interface est en anglais à la base, traduite en français. La langue suit
@@ -118,7 +123,8 @@ ORCA_LOG=/tmp/orca.log tests/gui/run.sh         # + un Orca isolé ; lire « SPE
 ```
 
 Les scénarios d'interface vérifient les textes anglais : `run.sh` lance
-l'application avec `LANGUAGE=en`. Les tests unitaires forcent aussi l'anglais,
+l'application avec `LANGUAGE=en` (`APP_LANGUAGE=fr` pour la voir en
+français ; les vérifications, elles, attendent l'anglais). Les tests unitaires forcent aussi l'anglais,
 et `tests/test_i18n.py` vérifie que chaque catalogue est complet et garde ses
 champs.
 

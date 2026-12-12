@@ -11,7 +11,9 @@ gi.require_version("Atspi", "2.0")
 from gi.repository import Atspi, GLib  # noqa: E402
 
 LOG = sys.argv[1]
-TITLE = "Nix REPL Browser"
+import os  # noqa: E402
+
+TITLE = {"fr": "Navigateur REPL Nix"}.get(os.environ.get("LANGUAGE", "")[:2], "Nix REPL Browser")
 announcements: list[str] = []
 failures = 0
 
