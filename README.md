@@ -1,60 +1,116 @@
 # nix-repl-browser
 
-*[Français](README.fr.md)*
+*[Version française](README.fr.md)*
 
-A GTK 4 browser for `nix repl`, designed first for **Orca** and the
-**keyboard**.
+A graphical browser for `nix repl`, designed first for screen reader (Orca)
+and keyboard users, and just as usable with a mouse.
 
-On the left, the tree of everything in the REPL scope, expanded level by
-level. On the right, the details of the selected node (type, value, version
-and description of a package, source file, documentation of a function). At
-the bottom, **the real `nix repl`**: what you type there (`pkgs = import
-<nixpkgs> {}`, `:lf .`, `:l`, `:a`…) shows up in the tree.
+It shows everything in the REPL scope as a tree you expand level by level,
+the details of the selected value beside it, and the real `nix repl` below,
+where you type your own commands.
 
-## Running
+## Contents
+
+- [Features](#features)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Accessibility](#accessibility)
+- [Files and settings](#files-and-settings)
+- [How it works](#how-it-works)
+- [Known limitations](#known-limitations)
+- [Development](#development)
+- [License](#license)
+
+## Features
+
+- **Scope tree.** Every variable of the REPL, expanded on demand: attribute
+  sets, lists, packages. Each row shows the name, the type and a short
+  preview.
+- **Details.** For the selected node: type, value, source file and line;
+  name, version, description and homepage of a package; arguments and
+  documentation of a function.
+- **The real `nix repl`.** Commands typed in the console (`pkgs = import
+  <nixpkgs> {}`, `:lf .`, `:l`, `:a`…) run in the same session, and new
+  variables appear in the tree.
+- **Navigation.** Jump to a path such as `pkgs.python3Packages.requests`,
+  go back and forward, search names, keep favorites.
+- **Safe evaluation.** Nothing is evaluated deeper than needed; slow or
+  failing values are isolated, and every evaluation can be cancelled.
+- **English and French**, following the language of the system.
+
+## Installation
+
+### Requirements
+
+- Linux, with GTK 4.
+- Nix, with the `nix` command in `PATH`: the browser runs your own
+  `nix repl`.
+
+### With flakes
 
 ```sh
-nix run .                                    # empty scope, type your commands at the bottom
-nix run . -- --file '<nixpkgs>'              # all of nixpkgs at the root of the scope
-nix run . -- nixpkgs                         # a flake
-nix run . -- --expr 'import ./default.nix {}'
-nix run . -- --timeout 20 .#nixosConfigurations.my-machine
+nix run github:pcressant/nix-repl-gtk-browser            # try it
+nix profile install github:pcressant/nix-repl-gtk-browser
 ```
 
-Any argument the browser does not know is passed to `nix repl`. Its own
-options: `--timeout S` (maximum time for one evaluation of the tree, 10 s by
-default), `--favorites FILE`, `--nix PROGRAM`.
+### Without flakes
 
-Without flakes: `nix-build`, then `./result/bin/nix-repl-browser`.
+```sh
+nix-build
+./result/bin/nix-repl-browser
+```
 
-Once the package is installed, the browser appears in the applications menu
-under Development.
+Once installed, the browser is in the applications menu, under
+Development.
 
-It works just as well with the mouse and without a screen reader: everything
-Orca announces is also shown in the status bar, and the window size and the
-position of its separators are kept between sessions
-(`~/.config/nix-repl-browser/window.json`).
+## Usage
 
-## Language
+### Starting
 
-The interface is in English, translated into French. The language follows
-the environment, as for any gettext program (`LANGUAGE`, `LC_ALL`,
-`LC_MESSAGES`, `LANG`): with `LANG=fr_FR.UTF-8`, everything is in French. To
-force English: `LANGUAGE=en nix-repl-browser`.
+```sh
+nix-repl-browser                                    # empty scope
+nix-repl-browser --file '<nixpkgs>'                 # all of nixpkgs in the scope
+nix-repl-browser nixpkgs                            # a flake
+nix-repl-browser --expr 'import ./default.nix {}'
+nix-repl-browser .#nixosConfigurations.my-machine
+```
 
-Translations live in `po/`:
+Any argument the browser does not know is passed to `nix repl`.
 
-- `po/nix-repl-browser.pot`: the template, extracted from the sources;
-- `po/fr.po`: French;
-- `po/update.sh`: extracts the texts again and updates every `.po`;
-- `po/compile.sh`: compiles the `.po` files into `nixreplbrowser/locale/`
-  (done by the Nix build and by `nix develop`).
+### Options
 
-To add a language: `msginit -i po/nix-repl-browser.pot -o po/xx.po -l xx`,
-translate, then `po/compile.sh`. Keep the fields in braces (`{n}`, `{path}`…)
-as they are.
+- `--timeout SECONDS`: maximum time for one evaluation of the tree,
+  10 by default. Commands typed in the console have no limit; Escape
+  cancels them.
+- `--favorites FILE`: favorites file, `~/.config/nix-repl-browser/favorites.json`
+  by default.
+- `--nix PROGRAM`: the `nix` command to run.
 
-## Keyboard
+### The window
+
+The window has four zones, reached with F6 or Ctrl+1 to Ctrl+4:
+
+1. **Scope tree**, on the left.
+2. **Details** of the selected node, on the right.
+3. **Command**, the input line of `nix repl`, at the bottom.
+4. **REPL output**, above the command line.
+
+The top bar holds the path field and the Search, Favorites and Help
+buttons. The status bar, at the very bottom, shows the current path and
+the result of the last action.
+
+### Keyboard shortcuts
+
+F1 shows them all in the application.
+
+**Zones**
+
+| Key | Action |
+|---|---|
+| F6 / Shift+F6 | next / previous zone |
+| Ctrl+1 … Ctrl+4 | tree, details, command, REPL output |
+
+**Tree**
 
 | Key | Action |
 |---|---|
@@ -63,98 +119,153 @@ as they are.
 | Left | collapse; if already collapsed, go to the parent |
 | + / - | expand / collapse |
 | Enter | expand or collapse; on a leaf, go to the details |
-| letters | go to the next sibling whose name starts that way (`python3`…) |
-| F6 / Shift+F6 | next / previous zone (tree, details, command, output) |
-| Ctrl+1 … Ctrl+4 | tree, details, command, REPL output |
-| Ctrl+L | go to a path: `pkgs.python3Packages.requests`, `a."b.c"[0]` |
-| Alt+Left / Alt+Right | jump history |
-| Ctrl+F | search for a name (bounded depth, Escape to stop) |
-| Ctrl+D / Ctrl+B | add to favorites / list of favorites (Delete removes) |
-| Ctrl+P | show the value, forced down to the chosen depth |
-| Ctrl+I | insert the node's path into the command |
-| Ctrl+Shift+C | copy the path |
+| Letters | go to the next sibling whose name starts that way |
 | F5 | read the node again from the REPL |
+
+**Navigation**
+
+| Key | Action |
+|---|---|
+| Ctrl+L | go to a path, e.g. `pkgs.python3Packages.requests` or `a."b.c"[0]` |
+| Alt+Left / Alt+Right | back / forward in the jump history |
+| Ctrl+F | search for a name, with a bounded depth |
+| Ctrl+D | add the node to favorites |
+| Ctrl+B | list of favorites (Enter goes there, Delete removes) |
+
+**Values and command**
+
+| Key | Action |
+|---|---|
+| Ctrl+P | show the value in the output, down to the chosen depth |
+| Ctrl+I | insert the node's path into the command |
+| Ctrl+Shift+C | copy the node's path |
+| Up / Down | in the command: previous commands |
 | Escape | cancel the running evaluation |
-| F1 | help |
+| Ctrl+Q | quit |
 
-In the command field, Up / Down recall previous commands.
+## Accessibility
 
-## What an Orca user hears
-
-Checked with Orca 51 (see *Tests*). Going down into `pkgs`:
+Checked with Orca 51 (see [Tests](#tests)). Going down into `pkgs`, Orca says:
 
 > pkgs, set, 28870 attributes, collapsed — level 1, 1 of 2
-> *(Right)* 28870 children — *(Right)* AAAAAASomeThingsFailToEvaluate, error: … — level 2, 1 of 28870
-> *(types “python3”)* python3, package python3-3.14.10, collapsed — 20559 of 28870
+>
+> *(Right)* 28870 children — *(Right)* AAAAAASomeThingsFailToEvaluate,
+> error: … — level 2, 1 of 28870
+>
+> *(types “python3”)* python3, package python3-3.14.10, collapsed —
+> 20559 of 28870
 
 - Each row has a full label: name, type, preview, collapsed or expanded.
 - The level is spoken only when it changes, as in a native tree.
 - What arrives later is announced: number of children after an expansion,
-  result of a command, errors, end of a search.
-- Nothing is announced twice. The visual content of the rows is hidden from
-  Orca, otherwise it reads the triangle ("collapsed button") and each column.
+  result of a command, errors, end of a search. Nothing is announced twice.
+- The visual columns of the rows are hidden from Orca, which would
+  otherwise read the triangle ("collapsed button") and each column.
+- Every zone has a visible title with a mnemonic, which Orca reads.
+- Everything Orca announces is also written in the status bar, for those
+  who do not use a screen reader.
+
+## Files and settings
+
+| File | Content |
+|---|---|
+| `~/.config/nix-repl-browser/favorites.json` | favorites |
+| `~/.config/nix-repl-browser/window.json` | window size and separator positions |
+
+`XDG_CONFIG_HOME` replaces `~/.config` when it is set.
+
+The language follows the environment, as for any gettext program
+(`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). To force English:
+`LANGUAGE=en nix-repl-browser`.
 
 ## How it works
 
-- **A single `nix repl`, which stays alive.** The tree, the details and the
-  console talk to it. What has already been evaluated stays in memory, as in
-  the REPL.
-- **Lazy.** Expanding a node reads only its names (`attrNames`). The preview
-  (the type) is computed only for visible rows, in batches. Nothing is forced
-  deeply, except "Show value", which is bounded in depth and width.
-  Derivations stay leaves there.
+- **A single `nix repl`, kept alive.** The tree, the details and the
+  console all talk to it, so what has been evaluated once stays in memory.
+- **Lazy.** Expanding a node reads only its names (`attrNames`). Types and
+  previews are computed only for visible rows, in batches. "Show value" is
+  the only deep evaluation, and it is bounded in depth and width;
+  derivations stay leaves there.
 - **Isolated errors.** A child that calls `abort`, a missing attribute or a
-  stack overflow escape `tryEval` and would make the whole batch fail. The
-  batch is then split in two until the culprit is isolated, and its
-  neighbours show normally.
-- **Timeout and cancellation.** `nix repl` cannot interrupt an evaluation
-  without exiting (SIGINT ends it). On timeout or Escape, the process is
-  therefore killed, restarted, and the **session journal is replayed**
-  (bindings, `:l`, `:lf`, `:a`). Your variables are kept.
-- **Commands checked before sending.** A syntax error is reported at once,
-  instead of leaving the REPL waiting for more input. `:e`, `:sh`, `:u`, `:i`
-  and `:q` are refused, as they would open an invisible editor or shell.
+  stack overflow escape `tryEval` and would make its whole batch fail. The
+  batch is then split in two until the culprit is found, and its neighbours
+  show normally.
+- **Timeout and cancellation.** `nix repl` cannot stop an evaluation
+  without exiting. On timeout or Escape, the process is killed, restarted,
+  and the session journal (bindings, `:l`, `:lf`, `:a`) is replayed: your
+  variables are kept.
+- **Commands checked first.** A syntax error is reported at once instead of
+  leaving the REPL waiting for more input. `:e`, `:sh`, `:u`, `:i` and `:q`
+  are refused, as they would open an invisible editor or shell.
 
-## Tests
+## Known limitations
+
+- The browser does not attach to a `nix repl` already open in a terminal:
+  its console *is* the REPL.
+- One evaluation at a time: a long command (`:b` of a big package) blocks
+  the tree until it ends or until Escape.
+- The scope is what the browser knows: your bindings, and what `:ll` lists
+  after `:l`, `:lf` and `:a`. A name that is not an identifier (`"x y"`) is
+  shown but cannot be inspected.
+- The search does not go into derivations, nor past the first 50 elements
+  of a list. At the root of nixpkgs with depth 2, it evaluates every package
+  (about 15 s, cancellable).
+- Under Wayland, GTK exposes a wrong level and position for a flattened
+  tree; the application therefore gives them in the row description.
+- Orca reads "[ 1 2 3 ]" for a list: that is the raw REPL output.
+
+## Development
+
+### Development shell
 
 ```sh
 nix develop
-python3 -m unittest discover -s tests          # unit tests + real nix repl
-tests/gui/run.sh                                # headless interface, ~2 min
-SCENARIO=tests/gui/scenario_nixpkgs.py APP_ARGS="--timeout 10" tests/gui/run.sh
-ORCA_LOG=/tmp/orca.log tests/gui/run.sh         # + an isolated Orca; read "SPEECH OUTPUT"
+python3 -m nixreplbrowser --file tests/fixture.nix
 ```
 
-The interface scenarios check the English texts: `run.sh` starts the
-application with `LANGUAGE=en` (`APP_LANGUAGE=fr` to watch it in French; the checks
-themselves expect English). The unit tests force English too, and
-`tests/test_i18n.py` checks that every catalog is complete and keeps its
-fields.
+The shell provides Python with PyGObject, GTK, gettext and the whole test
+bench, and compiles the translations.
 
-`tests/gui/run.sh` starts the application in Xvfb, with a private
-accessibility bus. It drives it with the keyboard through `xdotool` and
-checks, through AT-SPI, what Orca receives: name and description of the
-focused element, and announcements. It never touches your screen (X11 is
-forced) or your Orca. With `ORCA_LOG`, the test Orca runs in a separate
-process namespace, with a throwaway `HOME`: it does not replace yours and does
-not speak, it only writes what it would say.
+### Tests
 
-## Known limits
+```sh
+python3 -m unittest discover -s tests       # unit tests, and a real nix repl
+tests/gui/run.sh                             # the interface, headless, about 2 min
+SCENARIO=tests/gui/scenario_nixpkgs.py APP_ARGS="--timeout 10" tests/gui/run.sh
+ORCA_LOG=/tmp/orca.log tests/gui/run.sh      # with an isolated Orca
+```
 
-- **It does not attach to a `nix repl` already open in a terminal.** The
-  browser's console *is* the REPL.
-- **One evaluation at a time.** A long command (`:b` of a big package)
-  blocks the tree until it ends or until Escape.
-- **The scope follows what the browser knows**: your bindings, and what
-  `:ll` lists after `:l`, `:lf` and `:a`. An added name that is not an
-  identifier (`"x y"`) is shown but cannot be inspected.
-- **The search does not go into derivations**, nor beyond 50 elements of a
-  list. On the root of nixpkgs at depth 2, it evaluates every package (about
-  15 s, cancellable).
-- **Under Wayland, the level and position GTK exposes for a flattened tree
-  are wrong.** The application therefore provides them in the row
-  description.
-- Orca reads "[ 1 2 3 ]" for a list: that is the raw REPL output.
+- The unit tests check messages in English, whatever your language.
+  `tests/test_i18n.py` checks that every catalog is complete and keeps its
+  fields.
+- `tests/gui/run.sh` starts the application in Xvfb with a private
+  accessibility bus, drives it with `xdotool`, and checks through AT-SPI
+  what Orca receives: name and description of the focused element, and
+  announcements. It never touches your screen or your Orca.
+- The interface scenarios expect English. `APP_LANGUAGE=fr` runs the
+  application in French to look at it; the checks will then fail.
+- With `ORCA_LOG`, a real Orca runs in a separate process namespace, with a
+  throwaway `HOME`. It does not replace yours and does not speak: read the
+  "SPEECH OUTPUT" lines of its log.
+
+### Translations
+
+Texts are written in English in the code and translated with gettext.
+
+| File | Role |
+|---|---|
+| `po/nix-repl-browser.pot` | template, extracted from the sources |
+| `po/fr.po` | French |
+| `po/update.sh` | extracts the texts again and updates every `.po` |
+| `po/compile.sh` | compiles the `.po` files into `nixreplbrowser/locale/` |
+
+To add a language:
+
+```sh
+msginit -i po/nix-repl-browser.pot -o po/xx.po -l xx
+# translate po/xx.po, keeping the fields in braces ({n}, {path}…) as they are
+po/compile.sh
+```
 
 ## License
 
