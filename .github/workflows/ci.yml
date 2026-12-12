@@ -38,12 +38,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32
+      - name: Fetch the dev shell
+        run: nix develop --no-update-lock-file -c true
       - name: Keyboard scenario
         shell: bash
         run: |
           set -o pipefail
           if ! nix develop --no-update-lock-file -c tests/gui/run.sh 2>&1 | tee gui.log; then
             # The end of the log as one annotation: readable on the run page.
-            echo "::error title=Interface scenario::$(tail -n 40 gui.log | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
+            echo "::error title=Interface scenario::$(grep -vE '^(copying path|building|this path|these [0-9]+ paths|  /nix/store)' gui.log | tail -n 40 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
             exit 1
           fi
